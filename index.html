@@ -23,10 +23,11 @@
 
 <body>
 
-<!-- NAVBAR -->
+<!-- ================= NAVBAR ================= -->
 <header class="navbar">
   <div class="container nav-flex">
     <div class="logo">&lt;Roshan /&gt;</div>
+
     <nav>
       <a href="#about">About</a>
       <a href="#skills">Tech Stack</a>
@@ -34,19 +35,20 @@
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
+
     <button id="themeToggle" class="theme-toggle">
       <i class="fa-solid fa-moon"></i>
     </button>
   </div>
 </header>
 
-<!-- HERO -->
+<!-- ================= HERO ================= -->
 <section class="hero">
   <div class="container hero-grid">
 
     <div class="hero-text">
       <span class="badge">Open to Opportunities</span>
-      <h1>Hey, I’m <span>Roshan</span></h1>
+      <h1>Hey, I’m <span>Roshan</span>.</h1>
       <h2><span id="typed-text"></span></h2>
       <p>
         Senior IoT Analyst & Data Engineer building scalable,
@@ -68,7 +70,7 @@
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- ================= ABOUT ================= -->
 <section class="section" id="about">
   <div class="container narrow">
     <h3>About Me</h3>
@@ -80,7 +82,7 @@
   </div>
 </section>
 
-<!-- TECHNOLOGY STACK -->
+<!-- ================= TECH STACK ================= -->
 <section class="section alt" id="skills">
   <div class="container">
     <h3>Technology Stack</h3>
@@ -102,20 +104,21 @@
       <div class="skill-card">
         <h4><i class="fa-solid fa-cloud"></i> Cloud Platforms</h4>
         <div class="skill-tags">
-          <span>Azure IoT Hub</span><span>Event Hubs</span><span>ADF</span>
+          <span>Azure IoT Hub</span><span>Azure Event Hubs</span><span>Azure DPS</span>
           <span>ADX</span><span>Azure Monitor</span>
-          <span>AWS IoT Core</span><span>S3</span><span>Lambda</span>
-          <span>Kinesis</span><span>Greengrass</span>
-          <span>GCP Pub/Sub</span><span>BigQuery</span>
+          <span>AWS S3</span><span>AWS Lambda</span>
+          <span>AWS Kinesis</span>
         </div>
       </div>
 
       <div class="skill-card">
         <h4><i class="fa-solid fa-microchip"></i> IoT & Edge</h4>
         <div class="skill-tags">
-          <span>MQTT</span><span>OPC UA</span><span>Sparkplug B</span>
+          <span>MQTT</span><span>Sparkplug B</span>
           <span>Ignition SCADA</span><span>TTN</span>
-          <span>Azure IoT Hub</span><span>AWS IoT Core</span>
+          <span>Azure IoT Hub</span><span>Azure IoT Devices</span>
+          <span>Azure IoT Edge Devices</span>
+          <span>AWS IoT Core</span><span>AWS IoT Greengrass</span>
         </div>
       </div>
 
@@ -133,7 +136,7 @@
         <div class="skill-tags">
           <span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span>
           <span>Azure Data Explorer</span>
-          <span>AWS S3</span><span>Blob Storage</span>
+          <span>AWS S3</span><span>Azure Blob Storage</span>
         </div>
       </div>
 
@@ -170,7 +173,7 @@
   </div>
 </section>
 
-<!-- EXPERIENCE -->
+<!-- ================= EXPERIENCE ================= -->
 <section class="section" id="experience">
   <div class="container">
     <h3>Professional Experience</h3>
@@ -185,7 +188,6 @@
         <li>Performed large-scale time-series analytics using Azure Data Explorer (ADX)</li>
         <li>Developed event-handling and threshold-based alerting reducing downtime</li>
         <li>Created Copilot agents for governance documentation and knowledge discovery</li>
-        <li>Collaborated with architects and cloud teams on digital transformation initiatives</li>
         <li>Integrated MQTT, and Sparkplug B for edge-to-cloud connectivity</li>
       </ul>
     </div>
@@ -199,64 +201,102 @@
         <li>Developed PySpark pipelines improving telemetry accuracy by ~90%</li>
         <li>Built Kafka and Event Hub streaming pipelines for low-latency processing</li>
         <li>Automated data workflows reducing manual effort by ~60%</li>
-        <li>Implemented Grafana, Prometheus, and ELK monitoring stacks</li>
         <li>Implemented Elastic search for data storage, Kibana for visualization and Logstash for log processing</li>
       </ul>
     </div>
+
   </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- ================= PROJECTS (FIXED) ================= -->
 <section class="section alt" id="projects">
   <div class="container">
     <h3>Key Projects</h3>
+
     <div class="project-grid">
       <div class="project-card">
         <h4>Real-Time IoT Analytics Platform</h4>
-        <p>Processed 1M+ events/day using Kafka, PySpark, and Azure Event Hubs.</p>
+        <p>
+          Processed <strong>1M+ events/day</strong> using Kafka, PySpark,
+          and Azure Event Hubs to enable real-time monitoring and analytics.
+        </p>
       </div>
+
       <div class="project-card">
         <h4>Predictive Maintenance System</h4>
-        <p>Built ML-ready pipelines reducing equipment failures by 30%.</p>
+        <p>
+          Built ML-ready pipelines reducing equipment failures
+          by <strong>30%</strong>.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- ================= CONTACT (FIXED) ================= -->
 <section class="section alt" id="contact">
   <div class="container narrow contact-wrapper">
-    <h3>Contact</h3>
-    <form class="contact-right"
-          action="mailto:roshan6799thomas@gmail.com"
-          method="post"
-          enctype="text/plain"
-          onsubmit="showSuccessMessage()">
 
-      <label>Name</label>
-      <input type="text" name="name" required>
+    <div class="contact-header">
+      <h3>Contact</h3>
+      <p>Open for opportunities in IoT, Data Engineering, and Cloud Systems.</p>
+    </div>
 
-      <label>Email</label>
-      <input type="email" name="email" required>
+    <div class="contact-card">
 
-      <label>Message</label>
-      <textarea name="message" rows="5" required></textarea>
-
-      <button type="submit" class="btn primary full">Send Message</button>
-
-      <div class="contact-actions">
-        <p class="form-status success" id="successMsg">
-          ✅ Your email client should open now.
-        </p>
-        <a href="resume.pdf" download class="resume-link">
-          <i class="fa-solid fa-file-arrow-down"></i> Download Resume
-        </a>
+      <!-- LEFT -->
+      <div class="contact-left">
+        <h4>Contact Info</h4>
+        <ul>
+          <li><i class="fa-brands fa-linkedin"></i> LinkedIn</li>
+          <li><i class="fa-brands fa-github"></i> GitHub</li>
+          <li><i class="fa-solid fa-envelope"></i> Email</li>
+        </ul>
+        <div class="contact-footer">
+          <span>Prefer email?</span>
+          <strong>roshan6799thomas@gmail.com</strong>
+        </div>
       </div>
-    </form>
+
+      <!-- RIGHT -->
+      <form class="contact-right"
+            action="mailto:roshan6799thomas@gmail.com"
+            method="post"
+            enctype="text/plain"
+            onsubmit="showSuccessMessage()">
+
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit" class="btn primary full">
+          Send Message
+        </button>
+
+        <div class="contact-actions">
+          <p class="form-status success" id="successMsg">
+            ✅ Your email client should open now.
+          </p>
+          <a href="resume.pdf" download class="resume-link">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            Download Resume
+          </a>
+        </div>
+
+      </form>
+
+    </div>
   </div>
 </section>
 
-<footer class="footer">© 2026 Roshan M Thomas</footer>
+<footer class="footer">
+  © 2026 Roshan M Thomas
+</footer>
 
 <script src="script.js"></script>
 </body>
