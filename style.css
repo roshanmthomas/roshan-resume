@@ -286,7 +286,86 @@ h3 {
   line-height: 1.6;
 }
 
-/* ================= CONTACT ================= */
+/* ================= PROJECTS (FIX) ================= */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid #1e293b;
+  padding: 1.6rem;
+  border-radius: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.project-card h4 {
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+
+/* ================= CONTACT (FIX) ================= */
+.contact-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.contact-header p {
+  color: var(--muted);
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid #1e293b;
+}
+
+.contact-left {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  padding: 2rem;
+  color: white;
+}
+
+.contact-left ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.contact-left li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.contact-footer {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+.contact-right {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-right label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
 .contact-right input,
 .contact-right textarea {
   background: #111827;
@@ -294,12 +373,42 @@ h3 {
   color: var(--text);
   padding: 12px;
   border-radius: 8px;
+  margin-bottom: 1.2rem;
 }
 
 [data-theme="light"] .contact-right input,
 [data-theme="light"] .contact-right textarea {
   background: #f9fafb;
   border: 1px solid #d1d5db;
+}
+
+.contact-actions {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-status.success {
+  font-size: 0.85rem;
+  color: #22c55e;
+}
+
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(99,102,241,0.15);
+  color: #c7d2fe;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.resume-link:hover {
+  background: rgba(99,102,241,0.25);
 }
 
 /* ================= ACCESSIBILITY ================= */
@@ -327,5 +436,9 @@ textarea:focus {
 
   .hero-image {
     margin-top: 2rem;
+  }
+
+  .contact-card {
+    grid-template-columns: 1fr;
   }
 }
