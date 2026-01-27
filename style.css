@@ -312,105 +312,51 @@ h3 {
   margin-bottom: 0.6rem;
 }
 
-/* ================= CONTACT (FIX) ================= */
-.contact-header {
+/* ===== CONTACT CENTERED MODE ===== */
+.contact-card.single {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.contact-left.center {
   text-align: center;
-  margin-bottom: 2.5rem;
 }
 
-.contact-header p {
-  color: var(--muted);
-}
-
-.contact-card {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid #1e293b;
-}
-
-.contact-left {
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
-  padding: 2rem;
-  color: white;
-}
-
-.contact-left ul {
+.contact-links {
   list-style: none;
-  margin-top: 1rem;
+  margin: 2rem 0;
+  padding: 0;
 }
 
-.contact-left li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.contact-links li {
   margin-bottom: 1rem;
 }
 
-.contact-footer {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-}
-
-.contact-right {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.contact-right label {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.contact-right input,
-.contact-right textarea {
-  background: #111827;
-  border: 1px solid #1e293b;
-  color: var(--text);
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 1.2rem;
-}
-
-[data-theme="light"] .contact-right input,
-[data-theme="light"] .contact-right textarea {
-  background: #f9fafb;
-  border: 1px solid #d1d5db;
-}
-
-.contact-actions {
-  margin-top: 1.6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.form-status.success {
-  font-size: 0.85rem;
-  color: #22c55e;
-}
-
-.resume-link {
+.contact-links a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: rgba(99,102,241,0.15);
-  color: #c7d2fe;
-  font-size: 0.9rem;
+  gap: 12px;
+  font-size: 1rem;
+  color: white;
   text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.resume-link:hover {
-  background: rgba(99,102,241,0.25);
+.contact-links a:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
 }
 
+.contact-links i {
+  font-size: 1.2rem;
+}
+
+/* Bigger Resume Button */
+.resume-link.large {
+  margin-top: 2rem;
+  padding: 14px 22px;
+  font-size: 1rem;
+}
 /* ================= ACCESSIBILITY ================= */
 a:focus,
 button:focus,
