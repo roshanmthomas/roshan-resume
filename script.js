@@ -40,7 +40,7 @@ function type() {
 }
 type();
 
-/* CONTACT SUCCESS */
+/* CONTACT SUCCESS MESSAGE */
 function showSuccessMessage() {
   document.getElementById("successMsg").style.display = "block";
 }
