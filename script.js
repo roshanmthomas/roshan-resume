@@ -1,5 +1,4 @@
-// Smooth Scroll
-document.querySelectorAll('nav ul li a').forEach(link => {
+document.querySelectorAll('nav a').forEach(link => {
   link.addEventListener('click', e => {
     e.preventDefault();
     document.querySelector(link.getAttribute('href'))
