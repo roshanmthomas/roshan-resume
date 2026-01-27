@@ -40,6 +40,11 @@ function type() {
 }
 type();
 
+/* CONTACT SUCCESS */
+function showSuccessMessage() {
+  document.getElementById("successMsg").style.display = "block";
+}
+
 /* SMOOTH SCROLL */
 document.querySelectorAll('nav a').forEach(link => {
   link.addEventListener('click', e => {

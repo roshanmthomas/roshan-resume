@@ -10,6 +10,8 @@
   <meta name="description" content="Roshan M Thomas – Senior IoT Analyst & Data Engineer specializing in scalable IoT platforms, real-time streaming, and cloud data systems.">
   <meta name="keywords" content="IoT Analyst, Data Engineer, Azure IoT, Kafka, PySpark, Cloud Data Engineer">
   <meta name="author" content="Roshan M Thomas">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://roshanmthomas.github.io/roshan-resume/">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Roshan M Thomas | Senior IoT Analyst & Data Engineer">
@@ -17,6 +19,8 @@
   <meta property="og:type" content="website">
 
   <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -51,7 +55,7 @@
       <h1>Hey, I’m <span>Roshan</span>.</h1>
       <h2><span id="typed-text"></span></h2>
       <p>
-        I design and build scalable IoT platforms, real-time streaming pipelines,
+        Designing scalable IoT platforms, real-time streaming pipelines,
         and cloud-native data systems for enterprise environments.
       </p>
 
@@ -77,8 +81,7 @@
     <p>
       Senior IoT Analyst and Data Engineer with 4.5+ years of experience delivering
       robust, scalable data solutions across industrial IoT, cloud analytics,
-      and event-driven architectures. Strong focus on reliability, performance,
-      and real-world impact.
+      and event-driven architectures.
     </p>
   </div>
 </section>
@@ -96,51 +99,39 @@
       <div class="skill-card">
         <h4><i class="fa-solid fa-code"></i> Languages & Frameworks</h4>
         <div class="skill-tags">
-          <span>Python</span>
-          <span>PySpark</span>
-          <span>SQL</span>
-          <span>REST APIs</span>
+          <span>Python</span><span>PySpark</span><span>SQL</span><span>REST APIs</span>
         </div>
       </div>
 
       <div class="skill-card">
         <h4><i class="fa-solid fa-cloud"></i> Cloud Platforms</h4>
         <div class="skill-tags">
-          <span>Azure</span>
-          <span>AWS</span>
-          <span>GCP</span>
-          <span>Azure IoT Hub</span>
-          <span>AWS IoT Core</span>
+          <span>Azure</span><span>AWS</span><span>GCP</span>
+          <span>Azure IoT Hub</span><span>AWS IoT Core</span>
         </div>
       </div>
 
       <div class="skill-card">
         <h4><i class="fa-solid fa-stream"></i> Streaming & Data</h4>
         <div class="skill-tags">
-          <span>Kafka</span>
-          <span>Event Hubs</span>
-          <span>Azure Data Explorer</span>
-          <span>S3</span>
+          <span>Kafka</span><span>Event Hubs</span>
+          <span>Azure Data Explorer</span><span>S3</span>
         </div>
       </div>
 
       <div class="skill-card">
         <h4><i class="fa-solid fa-industry"></i> IoT & Edge</h4>
         <div class="skill-tags">
-          <span>MQTT</span>
-          <span>OPC UA</span>
-          <span>Sparkplug B</span>
-          <span>Ignition SCADA</span>
+          <span>MQTT</span><span>OPC UA</span>
+          <span>Sparkplug B</span><span>Ignition SCADA</span>
         </div>
       </div>
 
       <div class="skill-card">
         <h4><i class="fa-solid fa-gears"></i> DevOps & Monitoring</h4>
         <div class="skill-tags">
-          <span>Docker</span>
-          <span>GitHub Actions</span>
-          <span>Grafana</span>
-          <span>Prometheus</span>
+          <span>Docker</span><span>GitHub Actions</span>
+          <span>Grafana</span><span>Prometheus</span>
         </div>
       </div>
 
@@ -192,39 +183,18 @@
 
     <div class="contact-header">
       <h3>Let’s Build Something Amazing</h3>
-      <p>
-        Open for new opportunities in IoT, Data Engineering,
-        and Cloud-native systems.
-      </p>
+      <p>Open for opportunities in IoT, Data Engineering, and Cloud Systems.</p>
     </div>
 
     <div class="contact-card">
 
-      <!-- LEFT PANEL -->
+      <!-- LEFT -->
       <div class="contact-left">
         <h4>Contact Info</h4>
-
         <ul>
-          <li>
-            <i class="fa-brands fa-linkedin"></i>
-            <a href="https://linkedin.com/in/roshan-m-thomas" target="_blank">
-              LinkedIn
-            </a>
-          </li>
-
-          <li>
-            <i class="fa-brands fa-github"></i>
-            <a href="https://github.com/roshanmthomas" target="_blank">
-              GitHub
-            </a>
-          </li>
-
-          <li>
-            <i class="fa-solid fa-envelope"></i>
-            <a href="mailto:roshan6799thomas@gmail.com">
-              Email
-            </a>
-          </li>
+          <li><i class="fa-brands fa-linkedin"></i> LinkedIn</li>
+          <li><i class="fa-brands fa-github"></i> GitHub</li>
+          <li><i class="fa-solid fa-envelope"></i> Email</li>
         </ul>
 
         <div class="contact-footer">
@@ -233,31 +203,36 @@
         </div>
       </div>
 
-      <!-- RIGHT PANEL -->
+      <!-- RIGHT -->
       <form class="contact-right"
             action="mailto:roshan6799thomas@gmail.com"
             method="post"
-            enctype="text/plain">
+            enctype="text/plain"
+            onsubmit="showSuccessMessage()">
 
         <label>Name</label>
-        <input type="text" name="name" required />
+        <input type="text" name="name" required>
 
         <label>Email</label>
-        <input type="email" name="email" required />
+        <input type="email" name="email" required>
 
         <label>Message</label>
         <textarea name="message" rows="5" required></textarea>
 
-        <button type="submit" class="btn primary full">
-          Send Message
-        </button>
+        <button type="submit" class="btn primary full">Send Message</button>
 
+        <p class="form-status success" id="successMsg">
+          ✅ Your email client should open now.
+        </p>
+
+        <a href="resume.pdf" download class="resume-link">
+          <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+        </a>
       </form>
 
     </div>
   </div>
 </section>
-
 
 <footer class="footer">
   © 2026 Roshan M Thomas
