@@ -12,16 +12,17 @@
   }
   
   /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
+.hero {
+  min-height: 65vh;   /* reduced height */
+  padding: 5rem 1rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
   
   .hero-content h1 {
-    font-size: 3.5rem;
+    font-size: 3rem;
     font-weight: 700;
     background: linear-gradient(90deg, #38bdf8, #22c55e);
     -webkit-background-clip: text;
