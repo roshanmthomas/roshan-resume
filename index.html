@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roshan M Thomas | Senior IoT Analyst & Data Engineer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roshan M Thomas | Senior IoT Analyst</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -14,13 +14,12 @@
 <!-- NAVBAR -->
 <header class="navbar">
   <div class="container nav-flex">
-    <div class="logo">Roshan M Thomas</div>
+    <div class="logo">&lt;Roshan /&gt;</div>
     <nav>
       <a href="#about">About</a>
-      <a href="#services">What I Do</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -28,147 +27,93 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="container hero-content">
-    <h1>Roshan M Thomas</h1>
-    <p>Senior IoT Analyst | Data Engineer</p>
-    <a href="resume.pdf" class="btn">Download Resume</a>
+  <div class="container hero-grid">
+
+    <!-- LEFT -->
+    <div class="hero-text">
+      <span class="badge">Available for New Opportunities</span>
+      <h1>Hey, I’m <span>Roshan</span>.</h1>
+      <h2>Senior IoT Analyst & Data Engineer</h2>
+      <p>
+        Building scalable cloud-native IoT platforms, real-time data pipelines,
+        and streaming architectures across Azure, AWS, and GCP.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn secondary">Contact Me</a>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-image">
+      <img src="profile.jpg" alt="Roshan M Thomas" />
+
+      <div class="floating-badge top-right">AWS / Azure</div>
+      <div class="floating-badge bottom-left">IoT & Streaming</div>
+    </div>
+
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="section" id="about">
-  <div class="container">
-    <h2>About Me</h2>
+  <div class="container narrow">
+    <h3>About Me</h3>
     <p>
-      I am a Senior IoT Analyst and Data Engineer with 4.5+ years of experience
-      designing scalable cloud-native data pipelines and industrial IoT solutions.
-      I specialize in real-time streaming, telemetry analytics, and building
-      reliable data platforms across Azure, AWS, and GCP ecosystems.
+      Senior IoT Analyst and Data Engineer with 4.5+ years of experience designing
+      high-performance, event-driven data systems and industrial IoT solutions.
+      Strong expertise in real-time analytics, cloud architecture, and scalable pipelines.
     </p>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section alt" id="services">
-  <div class="container">
-    <h2>What I Do</h2>
-    <div class="grid-3">
-      <div class="card">
-        <h3>IoT Architecture</h3>
-        <p>End-to-end IoT platforms using MQTT, OPC UA, Azure IoT Hub, AWS IoT Core.</p>
-      </div>
-      <div class="card">
-        <h3>Data Engineering</h3>
-        <p>Batch & real-time pipelines using PySpark, Kafka, Event Hubs.</p>
-      </div>
-      <div class="card">
-        <h3>Analytics & Monitoring</h3>
-        <p>Time-series analytics, dashboards, and alerts using ADX, Grafana, SCADA.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- SKILLS -->
-<section class="section" id="skills">
+<section class="section alt" id="skills">
   <div class="container">
-    <h2>Skills</h2>
+    <h3>Skills</h3>
     <div class="skills">
-      <span>Python</span>
-      <span>PySpark</span>
-      <span>SQL</span>
-      <span>Kafka</span>
-      <span>Azure IoT Hub</span>
-      <span>AWS IoT Core</span>
-      <span>Azure Data Explorer</span>
-      <span>Event Hubs</span>
-      <span>Grafana</span>
-      <span>Ignition SCADA</span>
-      <span>MQTT</span>
-      <span>Docker</span>
+      <span>Python</span><span>PySpark</span><span>Kafka</span>
+      <span>Azure IoT Hub</span><span>AWS IoT Core</span>
+      <span>Event Hubs</span><span>Azure Data Explorer</span>
+      <span>Grafana</span><span>Ignition SCADA</span>
     </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section class="section alt" id="experience">
+<section class="section" id="experience">
   <div class="container">
-    <h2>Experience</h2>
+    <h3>Experience</h3>
 
-    <div class="timeline">
-      <div class="timeline-item">
-        <h3>Accenture</h3>
-        <span>Senior IoT Analyst / Data Engineer | Oct 2024 – Present</span>
-        <p>
-          Building real-time IoT monitoring solutions, scalable ingestion frameworks,
-          and analytics pipelines using Azure cloud services.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <h3>UST Global</h3>
-        <span>Data Engineer / IoT Developer | Aug 2021 – Oct 2024</span>
-        <p>
-          Delivered enterprise IoT solutions, Kafka-based streaming pipelines,
-          and optimized ETL workflows across Azure and AWS.
-        </p>
-      </div>
+    <div class="exp">
+      <h4>Accenture</h4>
+      <span>Senior IoT Analyst / Data Engineer · Oct 2024 – Present</span>
+      <p>Building real-time monitoring platforms and scalable ingestion frameworks.</p>
     </div>
-  </div>
-</section>
 
-<!-- PROJECTS -->
-<section class="section" id="projects">
-  <div class="container">
-    <h2>Projects</h2>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3>Real-Time IoT Analytics Platform</h3>
-        <p>
-          Designed pipelines processing 1M+ events/day from 500+ devices using
-          Kafka, PySpark, and Azure Event Hubs.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Predictive Maintenance System</h3>
-        <p>
-          Built ML-ready data pipelines integrating sensor telemetry and cloud analytics,
-          reducing equipment failures by 30%.
-        </p>
-      </div>
+    <div class="exp">
+      <h4>UST Global</h4>
+      <span>Data Engineer / IoT Developer · Aug 2021 – Oct 2024</span>
+      <p>Delivered enterprise-grade IoT and streaming solutions across cloud platforms.</p>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="section alt" id="contact">
-  <div class="container">
-    <h2>Contact</h2>
+  <div class="container narrow">
+    <h3>Contact Me</h3>
+    <p>Let’s discuss opportunities, projects, or collaborations.</p>
 
-    <div class="contact-grid">
-      <div>
-        <p><strong>Location:</strong> Kerala, India</p>
-        <p><strong>Email:</strong> roshan6799thomas@gmail.com</p>
-        <p><strong>Phone:</strong> +91 70257 01950</p>
-        <p>
-          <strong>LinkedIn:</strong>
-          <a href="https://linkedin.com/in/roshan-m-thomas" target="_blank">
-            linkedin.com/in/roshan-m-thomas
-          </a>
-        </p>
-      </div>
-
-      <form class="contact-form"
-            action="mailto:roshan6799thomas@gmail.com"
-            method="post"
-            enctype="text/plain">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <textarea name="message" placeholder="Your Message" required></textarea>
-        <button type="submit" class="btn">Send Message</button>
-      </form>
+    <div class="contact">
+      <p>📍 Kerala, India</p>
+      <p>📧 roshan6799thomas@gmail.com</p>
+      <p>☎️ +91 70257 01950</p>
+      <p>
+        🔗 <a href="https://linkedin.com/in/roshan-m-thomas" target="_blank">
+        LinkedIn Profile</a>
+      </p>
     </div>
   </div>
 </section>
