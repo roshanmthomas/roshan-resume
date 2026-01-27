@@ -252,33 +252,123 @@ h3 {
 }
 
 /* CONTACT */
-.contact p {
-  margin: 0.6rem 0;
+/* CONTACT SECTION (SPLIT CARD) */
+.contact-wrapper {
+  max-width: 900px;
 }
 
-.contact a {
-  color: var(--primary);
-}
-
-/* FOOTER */
-.footer {
+.contact-header {
   text-align: center;
-  padding: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.contact-header h3 {
+  font-size: 2.2rem;
+}
+
+.contact-header p {
   color: var(--muted);
+  margin-top: 0.6rem;
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid #1e293b;
+}
+
+/* LEFT */
+.contact-left {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  padding: 2rem;
+  color: #ffffff;
+}
+
+.contact-left h4 {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-left ul {
+  list-style: none;
+}
+
+.contact-left li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.contact-left a {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.contact-left i {
+  font-size: 1.2rem;
+}
+
+.contact-footer {
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.contact-footer strong {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* RIGHT */
+.contact-right {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-right label {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+.contact-right input,
+.contact-right textarea {
+  background: #111827;
+  border: 1px solid #1e293b;
+  color: var(--text);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+}
+
+.contact-right input:focus,
+.contact-right textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.btn.full {
+  width: 100%;
+  text-align: center;
 }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
-  .hero-grid {
+  .contact-card {
     grid-template-columns: 1fr;
+  }
+
+  .contact-left {
     text-align: center;
   }
 
-  .hero-text p {
-    margin: auto;
-  }
-
-  .hero-image {
-    margin-top: 2rem;
+  .contact-left li {
+    justify-content: center;
   }
 }
+
