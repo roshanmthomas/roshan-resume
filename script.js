@@ -1,55 +1,79 @@
-/* THEME TOGGLE */
-const toggle = document.getElementById("themeToggle");
+/* ================= THEME TOGGLE ================= */
+// The initial theme is set by an inline script in <head> to avoid a flash.
 const root = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
 
-toggle.addEventListener("click", () => {
-  const isLight = root.getAttribute("data-theme") === "light";
-  root.setAttribute("data-theme", isLight ? "dark" : "light");
-  localStorage.setItem("theme", isLight ? "dark" : "light");
+function syncThemeButton() {
+  const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+  themeToggle.setAttribute("aria-label", `Switch to ${next} theme`);
+}
+
+themeToggle.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
+  syncThemeButton();
+});
+syncThemeButton();
+
+/* ================= MOBILE MENU ================= */
+const menuToggle = document.getElementById("menuToggle");
+const siteNav = document.getElementById("siteNav");
+
+function setMenu(open) {
+  siteNav.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+siteNav.addEventListener("click", (e) => {
+  if (e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && siteNav.classList.contains("open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
 });
 
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme) root.setAttribute("data-theme", savedTheme);
-
-/* TYPING ANIMATION */
+/* ================= TYPING ANIMATION ================= */
+// Decorative only: screen readers get a static description, and users who
+// prefer reduced motion see the first role without animation.
 const roles = [
-  "Senior IoT Analyst",
+  "Senior IoT Engineer",
   "Data Engineer",
   "Cloud & Streaming Specialist"
 ];
+const typedEl = document.getElementById("typed-text");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let i = 0, j = 0, deleting = false;
-const el = document.getElementById("typed-text");
+if (typedEl && !reduceMotion) {
+  let roleIndex = 0;
+  let charIndex = roles[0].length;
+  let deleting = true;
 
-function type() {
-  const text = roles[i];
-  el.textContent = deleting
-    ? text.substring(0, j--)
-    : text.substring(0, j++);
+  const tick = () => {
+    const text = roles[roleIndex];
+    charIndex += deleting ? -1 : 1;
+    typedEl.textContent = text.slice(0, charIndex);
 
-  if (!deleting && j === text.length) {
-    setTimeout(() => deleting = true, 1200);
-  }
-
-  if (deleting && j === 0) {
-    deleting = false;
-    i = (i + 1) % roles.length;
-  }
-
-  setTimeout(type, deleting ? 60 : 100);
+    let delay = deleting ? 50 : 90;
+    if (!deleting && charIndex === text.length) {
+      deleting = true;
+      delay = 1800;
+    } else if (deleting && charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      delay = 300;
+    }
+    setTimeout(tick, delay);
+  };
+  setTimeout(tick, 2000);
 }
-type();
 
-/* CONTACT SUCCESS MESSAGE */
-function showSuccessMessage() {
-  document.getElementById("successMsg").style.display = "block";
-}
-
-/* SMOOTH SCROLL */
-document.querySelectorAll('nav a').forEach(link => {
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(link.getAttribute('href'))
-      .scrollIntoView({ behavior: 'smooth' });
-  });
-});
+/* ================= FOOTER YEAR ================= */
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
