@@ -2024,3 +2024,8 @@ h2 {
     grid-column: auto;
   }
 }
+
+.project-wide { grid-column: 1 / -1; }
+.project-wide .project-points { columns: 2; column-gap: 2.5rem; }
+.project-wide .project-points li { break-inside: avoid; margin-bottom: 0.35rem; }
+@media (max-width: 640px) { .project-wide .project-points { columns: 1; } }
