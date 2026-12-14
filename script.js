@@ -39,41 +39,21 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* ================= TYPING ANIMATION ================= */
-// Decorative only: screen readers get a static description, and users who
-// prefer reduced motion see the first role without animation.
-const roles = [
-  "Senior IoT Engineer",
-  "Data Engineer",
-  "Cloud & Streaming Specialist"
-];
-const typedEl = document.getElementById("typed-text");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (typedEl && !reduceMotion) {
-  let roleIndex = 0;
-  let charIndex = roles[0].length;
-  let deleting = true;
-
-  const tick = () => {
-    const text = roles[roleIndex];
-    charIndex += deleting ? -1 : 1;
-    typedEl.textContent = text.slice(0, charIndex);
-
-    let delay = deleting ? 50 : 90;
-    if (!deleting && charIndex === text.length) {
-      deleting = true;
-      delay = 1800;
-    } else if (deleting && charIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      delay = 300;
-    }
-    setTimeout(tick, delay);
-  };
-  setTimeout(tick, 2000);
-}
-
 /* ================= FOOTER YEAR ================= */
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ================= TRACE END POINT ================= */
+// Pin the "now" pulse to the last point of the trace at any width.
+const tracePath = document.querySelector(".trace-line");
+const tracePulse = document.querySelector(".trace-pulse");
+function placePulse() {
+  if (!tracePath || !tracePulse) return;
+  const svg = tracePath.ownerSVGElement;
+  const end = tracePath.getPointAtLength(tracePath.getTotalLength());
+  const box = svg.getBoundingClientRect();
+  const vb = svg.viewBox.baseVal;
+  tracePulse.style.top = `${(end.y / vb.height) * box.height - 6}px`;
+}
+placePulse();
+window.addEventListener("resize", placePulse);

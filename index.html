@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,9 @@
   <title>Roshan M Thomas | Senior IoT &amp; Data Engineer (Remote)</title>
   <meta name="description" content="Roshan M Thomas, Senior IoT and Data Engineer with 5+ years building cloud IoT platforms, telemetry pipelines and industrial monitoring on Azure and AWS. Open to international remote roles.">
   <meta name="author" content="Roshan M Thomas">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#e3e5df">
   <link rel="canonical" href="https://roshanmthomas.github.io/roshan-resume/">
 
-  <!-- Social previews -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Roshan M Thomas | Senior IoT &amp; Data Engineer">
   <meta property="og:description" content="5+ years building cloud IoT platforms, telemetry pipelines and industrial monitoring on Azure and AWS. Open to international remote roles.">
@@ -20,14 +19,14 @@
   <meta property="profile:last_name" content="Thomas">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3ERT%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231f2a30'/%3E%3Cpath d='M6 44 L18 40 L24 30 L32 34 L40 22 L48 26 L58 14' fill='none' stroke='%2346b5bd' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  <!-- Apply saved / system theme before first paint (no flash) -->
   <script>
     (function () {
+      document.documentElement.classList.add("js");
       try {
         var t = localStorage.getItem("theme");
-        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     })();
@@ -35,7 +34,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -57,39 +56,31 @@
 
 <body>
 
-<!-- Icon sprite (replaces the Font Awesome download) -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm18 2-10 7L2 6"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.08 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></g></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
 </svg>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="navbar">
-  <div class="container nav-flex">
-    <a class="logo" href="#top" aria-label="Roshan M Thomas, back to top">&lt;Roshan /&gt;</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="wordmark" href="#top">Roshan M Thomas</a>
 
     <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
       <svg aria-hidden="true"><use href="#i-menu"/></svg>
     </button>
 
     <nav id="siteNav" class="site-nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="#credentials">Certifications</a>
+      <a href="#credentials">Credentials</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <button id="themeToggle" class="icon-btn" aria-label="Switch to light theme">
+    <button id="themeToggle" class="icon-btn" aria-label="Switch to dark theme">
       <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
       <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
     </button>
@@ -100,211 +91,167 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="container hero-grid">
-    <div class="hero-text">
-      <p class="badge"><span class="dot" aria-hidden="true"></span> Open to international remote roles</p>
-      <h1>Hey, I’m <span>Roshan</span>.</h1>
-      <p class="hero-role">
-        <span class="visually-hidden">Senior IoT Engineer, Data Engineer, and Cloud &amp; Streaming specialist.</span>
-        <span id="typed-text" aria-hidden="true">Senior IoT Engineer</span>
-      </p>
-      <p class="hero-lead">
-        Senior IoT &amp; Data Engineer with 5+ years turning connected-device telemetry into reliable
-        cloud data platforms, from MQTT and OPC UA at the edge to Azure, AWS and Snowflake analytics.
-        Currently running EV charging IoT operations at ChargePoint, working remotely from Kerala, India.
-      </p>
-      <div class="hero-buttons">
-        <a href="#contact" class="btn primary">Get in touch</a>
-        <a href="resume.pdf" class="btn secondary" download="Roshan_M_Thomas_Resume.pdf">
-          <svg aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)
-        </a>
-      </div>
-      <ul class="hero-facts" aria-label="At a glance">
-        <li><strong>5+</strong> years in IoT &amp; data</li>
-        <li><strong>6</strong> cloud &amp; AI certifications</li>
-        <li><strong>Azure · AWS · GCP</strong></li>
-      </ul>
-    </div>
+  <div class="wrap">
+    <p class="status"><span class="status-lamp" aria-hidden="true"></span>Open to international remote roles</p>
 
-    <div class="hero-image">
+    <h1 class="hero-title">I move data from machines<br class="br-wide"> to the people who run them.</h1>
+
+    <div class="hero-intro">
       <picture>
         <source srcset="profile.webp" type="image/webp">
-        <img src="profile.jpg" alt="Portrait of Roshan M Thomas" width="213" height="272" fetchpriority="high">
+        <img class="portrait" src="profile.jpg" alt="Portrait of Roshan M Thomas" width="213" height="272" fetchpriority="high">
       </picture>
+      <p>
+        I’m Roshan, a Senior IoT and Data Engineer with 5+ years of building telemetry pipelines,
+        industrial monitoring and cloud data platforms on Azure, AWS and Snowflake. Today I run
+        EV charging IoT operations at ChargePoint, remotely from Kerala, India.
+      </p>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="mailto:roshan6799thomas@gmail.com">Email me</a>
+      <a class="btn btn-line" href="resume.pdf" download="Roshan_M_Thomas_Resume.pdf">Download resume (PDF)</a>
     </div>
   </div>
+
+  <!-- The signature element: career drawn as a telemetry trace, Aug 2021 to now -->
+  <figure class="trace" aria-labelledby="trace-caption">
+    <div class="wrap">
+      <div class="trace-plot">
+        <svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g class="trace-grid">
+            <line x1="0" y1="30" x2="1000" y2="30"/><line x1="0" y1="70" x2="1000" y2="70"/><line x1="0" y1="110" x2="1000" y2="110"/>
+          </g>
+          <g class="trace-marks">
+            <line x1="0.5" y1="0" x2="0.5" y2="150"/><line x1="594" y1="0" x2="594" y2="150"/><line x1="875" y1="0" x2="875" y2="150"/>
+          </g>
+          <path class="trace-line" d="M0.0,118.9 L3.8,121.6 L7.7,126.2 L11.5,121.9 L15.4,122.3 L19.2,119.4 L23.1,117.4 L26.9,121.2 L30.8,119.2 L34.6,120.5 L38.5,115.1 L42.3,111.4 L46.2,111.0 L50.0,113.8 L53.8,112.3 L57.7,115.9 L61.5,120.0 L65.4,121.5 L69.2,118.0 L73.1,116.4 L76.9,121.3 L80.8,118.4 L84.6,125.3 L88.5,121.5 L92.3,117.7 L96.2,113.4 L100.0,111.4 L103.8,113.7 L107.7,111.1 L111.5,115.0 L115.4,115.4 L119.2,112.4 L123.1,111.6 L126.9,108.3 L130.8,110.4 L134.6,115.0 L138.5,121.2 L142.3,120.8 L146.2,118.5 L150.0,117.2 L153.8,114.2 L157.7,112.9 L161.5,116.8 L165.4,116.8 L169.2,112.9 L173.1,111.8 L176.9,108.1 L180.8,108.6 L184.6,108.9 L188.5,109.5 L192.3,116.9 L196.2,113.3 L200.0,114.6 L203.8,115.1 L207.7,110.8 L211.5,114.0 L215.4,113.5 L219.2,118.6 L223.1,118.2 L226.9,113.6 L230.8,111.2 L234.6,105.0 L238.5,107.0 L242.3,108.2 L246.2,110.0 L250.0,109.7 L253.8,110.9 L257.7,110.1 L261.5,107.3 L265.4,110.7 L269.2,110.7 L273.1,117.3 L276.9,117.4 L280.8,117.2 L284.6,112.7 L288.5,107.0 L292.3,107.1 L296.2,109.7 L300.0,106.5 L303.8,108.0 L307.7,103.5 L311.5,100.4 L315.4,99.1 L319.2,105.3 L323.1,105.1 L326.9,109.2 L330.8,111.4 L334.6,113.3 L338.5,106.7 L342.3,108.0 L346.2,109.4 L350.0,113.1 L353.8,113.5 L357.7,112.2 L361.5,105.1 L365.4,101.8 L369.2,99.2 L373.1,102.7 L376.9,105.5 L380.8,103.0 L384.6,103.9 L388.5,103.3 L392.3,102.1 L396.2,103.8 L400.0,106.7 L403.8,108.0 L407.7,108.7 L411.5,110.7 L415.4,107.5 L419.2,104.9 L423.1,104.6 L426.9,102.6 L430.8,102.7 L434.6,104.1 L438.5,103.6 L442.3,97.5 L446.2,100.4 L450.0,99.5 L453.8,102.4 L457.7,105.9 L461.5,106.7 L465.4,107.6 L469.2,104.4 L473.1,105.2 L476.9,100.5 L480.8,101.0 L484.6,103.1 L488.5,103.2 L492.3,102.4 L496.2,97.1 L500.0,93.1 L503.8,92.4 L507.7,93.2 L511.5,97.7 L515.4,98.3 L519.2,104.3 L523.1,101.9 L526.9,97.9 L530.8,98.7 L534.6,101.3 L538.5,104.2 L542.3,104.3 L546.2,107.4 L550.0,104.8 L553.8,97.6 L557.7,95.3 L561.5,92.8 L565.4,94.4 L569.2,96.9 L573.1,95.9 L576.9,97.4 L580.8,91.8 L584.6,90.9 L588.5,93.5 L592.3,89.1 L596.2,81.1 L600.0,89.4 L603.8,88.7 L607.7,88.8 L611.5,89.8 L615.4,89.2 L619.2,89.2 L623.1,86.6 L626.9,85.2 L630.8,80.5 L634.6,80.9 L638.5,78.4 L642.3,81.7 L646.2,82.3 L650.0,84.4 L653.8,88.7 L657.7,88.6 L661.5,86.4 L665.4,86.0 L669.2,87.7 L673.1,89.3 L676.9,87.0 L680.8,86.8 L684.6,81.8 L688.5,75.8 L692.3,73.6 L696.2,75.4 L700.0,77.1 L703.8,81.1 L707.7,82.4 L711.5,77.7 L715.4,79.3 L719.2,80.3 L723.1,82.9 L726.9,82.9 L730.8,84.2 L734.6,83.7 L738.5,80.6 L742.3,77.3 L746.2,77.9 L750.0,79.6 L753.8,80.1 L757.7,78.0 L761.5,77.1 L765.4,74.8 L769.2,67.9 L773.1,71.2 L776.9,75.1 L780.8,78.0 L784.6,80.6 L788.5,79.4 L792.3,76.2 L796.2,78.1 L800.0,74.9 L803.8,78.9 L807.7,81.6 L811.5,78.2 L815.4,75.9 L819.2,75.0 L823.1,69.8 L826.9,64.8 L830.8,65.6 L834.6,68.0 L838.5,74.3 L842.3,73.7 L846.2,68.4 L850.0,71.4 L853.8,73.1 L857.7,73.9 L861.5,75.2 L865.4,77.9 L869.2,68.7 L873.1,58.8 L876.9,52.7 L880.8,54.4 L884.6,59.0 L888.5,62.3 L892.3,59.2 L896.2,60.1 L900.0,56.9 L903.8,51.1 L907.7,51.6 L911.5,54.6 L915.4,57.9 L919.2,62.3 L923.1,60.2 L926.9,59.0 L930.8,55.0 L934.6,58.7 L938.5,56.0 L942.3,57.6 L946.2,57.9 L950.0,57.0 L953.8,49.8 L957.7,49.2 L961.5,45.6 L965.4,47.3 L969.2,49.9 L973.1,48.7 L976.9,51.2 L980.8,48.2 L984.6,45.9 L988.5,51.3 L992.3,49.8 L996.2,54.0 L1000.0,56.1"/>
+        </svg>
+        <span class="trace-pulse" aria-hidden="true"></span>
+        <ol class="trace-labels">
+          <li style="--at:0%"><strong>UST Global</strong> <span>from Aug 2021</span></li>
+          <li style="--at:59.4%"><strong>Accenture</strong> <span>from Oct 2024</span></li>
+          <li style="--at:87.5%"><strong>ChargePoint</strong> <span>now</span></li>
+        </ol>
+      </div>
+      <figcaption id="trace-caption" class="visually-hidden">Career timeline: UST Global from August 2021, Accenture from October 2024, ChargePoint from April 2026 to now.</figcaption>
+    </div>
+  </figure>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="container narrow">
-    <h2 id="about-title">About me</h2>
-    <p>
-      I build and run the systems that move data from industrial equipment and connected devices into
-      the cloud, and turn it into something operations and business teams can act on. My background
-      spans IoT platform engineering, real-time stream processing, ETL pipelines, industrial SCADA
-      monitoring and, more recently, EV charging operations, carrier management and cost optimisation.
-    </p>
-    <p>
-      I work comfortably across Engineering, Operations, Finance and Product, and with external carriers,
-      as an L4 subject matter expert for complex production incidents and root cause analysis. I also use
-      AI-assisted development and workflow automation to remove manual work.
-    </p>
+<!-- ================= WORK ================= -->
+<section class="band" id="work" aria-labelledby="work-title">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="work-title">Work</h2>
+      <p class="aside">Five years across industrial IoT, cloud data engineering and EV charging operations.</p>
+    </div>
 
-    <h3 class="sub-title">What I bring</h3>
-    <ul class="competencies">
-      <li>IoT platform engineering &amp; EV charging operations</li>
-      <li>Cloud data engineering, ETL &amp; telemetry processing</li>
-      <li>Industrial IoT, SCADA &amp; edge protocols</li>
-      <li>L4 production support, incident management &amp; RCA</li>
-      <li>Carrier management, rate analysis &amp; negotiations</li>
-      <li>Snowflake analytics &amp; Tableau reporting</li>
-      <li>Python automation &amp; AI-assisted development</li>
-      <li>Cross-functional &amp; remote stakeholder collaboration</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= EXPERIENCE ================= -->
-<section class="section alt" id="experience" aria-labelledby="exp-title">
-  <div class="container narrow">
-    <h2 id="exp-title">Experience</h2>
-
-    <ol class="timeline">
-      <li class="experience-card">
-        <div class="exp-head">
-          <div>
-            <h3>Senior IoT Operations Engineer</h3>
-            <p class="company">ChargePoint</p>
-          </div>
-          <p class="duration"><time datetime="2026-04">Apr 2026</time> – Present<br><span class="remote-tag">Remote · India</span></p>
-        </div>
+    <div class="split-body">
+      <article class="job">
+        <header class="job-head">
+          <h3>Senior IoT Operations Engineer, ChargePoint</h3>
+          <p class="job-when"><time datetime="2026-04">April 2026</time> to present, remote from India</p>
+        </header>
         <ul>
-          <li>Level 4 subject matter expert for complex production incidents, system reliability and operational performance across EV charging operations.</li>
-          <li>Designed an invoice automation solution integrating <strong>AWS Lambda, Snowflake and Tableau</strong>, replacing manual Excel-based processing and improving financial reporting.</li>
-          <li>Drive pool utilisation and cost optimisation initiatives, contributing to a reported <strong>30% reduction in operational costs</strong>.</li>
-          <li>Lead technical investigation and root cause analysis with Engineering, Product, Operations and external stakeholders.</li>
+          <li>Level 4 subject matter expert for complex production incidents, reliability and operational performance in EV charging operations.</li>
+          <li>Designed an invoice automation solution on AWS Lambda, Snowflake and Tableau that replaced manual Excel-based processing.</li>
+          <li>Drive pool utilisation and cost optimisation work that contributed to a reported 30% reduction in operational costs.</li>
+          <li>Lead root cause analysis with Engineering, Product, Operations and external stakeholders.</li>
           <li>Evaluate carrier connectivity rates and terms, and support new-carrier evaluation and onboarding.</li>
-          <li>Build Tableau dashboards on Snowflake and PostgreSQL for operational and financial insight to senior leadership.</li>
-          <li>Apply AI-assisted development (Claude Code, GitHub Copilot, Microsoft Copilot, Unify Apps) to automate workflows.</li>
+          <li>Build Tableau dashboards on Snowflake and PostgreSQL for operational and financial reporting to senior leadership.</li>
+          <li>Use AI-assisted development (Claude Code, GitHub Copilot, Microsoft Copilot, Unify Apps) to automate workflows.</li>
         </ul>
-      </li>
+      </article>
 
-      <li class="experience-card">
-        <div class="exp-head">
-          <div>
-            <h3>Data Engineer / IoT Analyst</h3>
-            <p class="company">Accenture</p>
-          </div>
-          <p class="duration"><time datetime="2024-10">Oct 2024</time> – <time datetime="2026-04">Apr 2026</time><br>Coimbatore, India</p>
-        </div>
+      <article class="job">
+        <header class="job-head">
+          <h3>Data Engineer and IoT Analyst, Accenture</h3>
+          <p class="job-when"><time datetime="2024-10">October 2024</time> to <time datetime="2026-04">April 2026</time>, Coimbatore</p>
+        </header>
         <ul>
-          <li>Built real-time industrial monitoring dashboards in <strong>Ignition SCADA</strong>, improving incident detection and operator response times by <strong>40%</strong>.</li>
+          <li>Built real-time industrial monitoring dashboards in Ignition SCADA, improving incident detection and operator response times by 40%.</li>
           <li>Designed scalable data-routing frameworks for distributed IoT systems and telemetry processing.</li>
-          <li>Used <strong>Azure Data Explorer (KQL)</strong> for time-series analytics and historical trend analysis.</li>
+          <li>Ran time-series analytics and historical trend analysis in Azure Data Explorer (KQL).</li>
           <li>Implemented event handling and threshold-based alerting for industrial monitoring.</li>
           <li>Developed Microsoft Copilot agents for knowledge-base access and governance documentation.</li>
         </ul>
-      </li>
+      </article>
 
-      <li class="experience-card">
-        <div class="exp-head">
-          <div>
-            <h3>Data Engineer / IoT Developer</h3>
-            <p class="company">UST Global</p>
-          </div>
-          <p class="duration"><time datetime="2021-08">Aug 2021</time> – <time datetime="2024-10">Oct 2024</time><br>Trivandrum, India</p>
-        </div>
+      <article class="job">
+        <header class="job-head">
+          <h3>Data Engineer and IoT Developer, UST Global</h3>
+          <p class="job-when"><time datetime="2021-08">August 2021</time> to <time datetime="2024-10">October 2024</time>, Trivandrum</p>
+        </header>
         <ul>
-          <li>Delivered <strong>5+ concurrent IoT data solutions</strong> across Azure and AWS.</li>
-          <li>Built Python and <strong>PySpark</strong> ETL pipelines, improving telemetry data accuracy by <strong>90%</strong>.</li>
-          <li>Built real-time stream-processing pipelines with <strong>Apache Kafka</strong> and Azure Event Hubs.</li>
-          <li>Resolved distributed-processing bottlenecks, improving throughput by <strong>35%</strong>.</li>
-          <li>Automated repetitive workflows, cutting manual effort by <strong>60%</strong>.</li>
-          <li>Integrated <strong>MQTT, OPC UA and Sparkplug B</strong> for industrial IoT connectivity.</li>
-          <li>Set up observability with Grafana, Prometheus and the ELK Stack; conducted 50+ code reviews.</li>
+          <li>Delivered more than five concurrent IoT data solutions across Azure and AWS.</li>
+          <li>Built Python and PySpark ETL pipelines that improved telemetry data accuracy by 90%.</li>
+          <li>Built real-time stream processing with Apache Kafka and Azure Event Hubs.</li>
+          <li>Resolved distributed-processing bottlenecks, improving throughput by 35%.</li>
+          <li>Automated repetitive workflows, cutting manual effort by 60%.</li>
+          <li>Integrated MQTT, OPC UA and Sparkplug B for industrial IoT connectivity.</li>
+          <li>Set up monitoring with Grafana, Prometheus and the ELK Stack, and conducted more than 50 code reviews.</li>
         </ul>
-      </li>
-    </ol>
+      </article>
+    </div>
   </div>
 </section>
 
 <!-- ================= PROJECTS ================= -->
-<section class="section" id="projects" aria-labelledby="proj-title">
-  <div class="container">
-    <h2 id="proj-title">Selected projects</h2>
-
-    <div class="project-grid">
-      <article class="project-card">
-        <h3>EV Charging Invoice Automation</h3>
-        <p>Automated invoice-processing workflow that replaced manual Excel-based handling and gave Finance and Operations faster access to reporting.</p>
-        <ul class="tags" aria-label="Technologies">
-          <li>AWS Lambda</li><li>Snowflake</li><li>Tableau</li><li>SQL</li>
-        </ul>
+<section class="band band-panel" id="projects" aria-labelledby="proj-title">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="proj-title">Projects</h2>
+    </div>
+    <div class="split-body">
+      <article class="project">
+        <h3>EV charging invoice automation</h3>
+        <p>An automated invoice-processing workflow that replaced manual Excel-based handling and gave Finance and Operations faster reporting.</p>
+        <p class="stack">AWS Lambda, Snowflake, Tableau, SQL</p>
       </article>
-
-      <article class="project-card">
-        <h3>Industrial IoT Monitoring &amp; Analytics</h3>
-        <p>Monitoring dashboards and data processing for industrial equipment, including telemetry analytics, event handling and threshold-based alerting.</p>
-        <ul class="tags" aria-label="Technologies">
-          <li>Ignition SCADA</li><li>Azure Data Explorer</li><li>MQTT</li><li>OPC UA</li>
-        </ul>
+      <article class="project">
+        <h3>Industrial IoT monitoring and analytics</h3>
+        <p>Monitoring dashboards and data processing for industrial equipment, with telemetry analytics, event handling and threshold-based alerting.</p>
+        <p class="stack">Ignition SCADA, Azure Data Explorer, MQTT, OPC UA</p>
       </article>
-
-      <article class="project-card">
-        <h3>Cloud IoT Data Engineering</h3>
+      <article class="project">
+        <h3>Cloud IoT data engineering</h3>
         <p>Ingestion and transformation pipelines for connected-device telemetry, with stream processing and monitoring across distributed systems.</p>
-        <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>PySpark</li><li>Kafka</li><li>Azure Event Hubs</li><li>AWS</li>
-        </ul>
+        <p class="stack">Python, PySpark, Kafka, Azure Event Hubs, AWS</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ================= SKILLS ================= -->
-<section class="section alt" id="skills" aria-labelledby="skills-title">
-  <div class="container">
-    <h2 id="skills-title">Technical skills</h2>
-
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h3>IoT &amp; industrial</h3>
-        <ul class="tags"><li>MQTT</li><li>OPC UA</li><li>Sparkplug B</li><li>Ignition SCADA</li><li>Azure IoT Hub</li><li>AWS IoT Core</li><li>IoT telemetry</li></ul>
-      </div>
-      <div class="skill-card">
-        <h3>Data engineering</h3>
-        <ul class="tags"><li>Snowflake</li><li>Apache Spark / PySpark</li><li>Kafka</li><li>Azure Event Hubs</li><li>Azure Data Factory</li><li>ETL / ELT</li><li>Data modelling</li><li>Stream processing</li></ul>
-      </div>
-      <div class="skill-card">
-        <h3>Cloud</h3>
-        <ul class="tags"><li>Azure</li><li>Azure Data Explorer (KQL)</li><li>AWS Lambda</li><li>Amazon S3</li><li>Google Cloud</li></ul>
-      </div>
-      <div class="skill-card">
-        <h3>Languages</h3>
-        <ul class="tags"><li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li><li>Shell</li><li>REST APIs</li></ul>
-      </div>
-      <div class="skill-card">
-        <h3>Databases &amp; analytics</h3>
-        <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Tableau</li><li>Grafana</li><li>Prometheus</li><li>ELK Stack</li></ul>
-      </div>
-      <div class="skill-card">
-        <h3>Automation, AI &amp; tooling</h3>
-        <ul class="tags"><li>Claude Code</li><li>GitHub Copilot</li><li>Microsoft Copilot</li><li>Unify Apps</li><li>Docker</li><li>GitHub</li><li>Jira</li><li>Agile / Scrum</li></ul>
-      </div>
+<section class="band" id="skills" aria-labelledby="skills-title">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="skills-title">Skills</h2>
+      <p class="aside">From the device protocol to the dashboard.</p>
     </div>
+    <dl class="split-body skills">
+      <div><dt>Edge and industrial</dt><dd>MQTT, OPC UA, Sparkplug B, Ignition SCADA, Azure IoT Hub, AWS IoT Core</dd></div>
+      <div><dt>Streaming and pipelines</dt><dd>Apache Kafka, Azure Event Hubs, Apache Spark and PySpark, Azure Data Factory, ETL and ELT, data modelling</dd></div>
+      <div><dt>Cloud</dt><dd>Azure, Azure Data Explorer (KQL), AWS Lambda, Amazon S3, Google Cloud</dd></div>
+      <div><dt>Storage and analytics</dt><dd>Snowflake, PostgreSQL, MySQL, MongoDB, Tableau, Grafana, Prometheus, ELK Stack</dd></div>
+      <div><dt>Languages</dt><dd>Python, SQL, Pandas, NumPy, Shell, REST APIs</dd></div>
+      <div><dt>Operations</dt><dd>L4 incident management, root cause analysis, carrier management and rate analysis, cost optimisation</dd></div>
+      <div><dt>Automation and tooling</dt><dd>Claude Code, GitHub Copilot, Microsoft Copilot, Unify Apps, Docker, GitHub, Jira, Agile and Scrum</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ================= CERTIFICATIONS & EDUCATION ================= -->
-<section class="section" id="credentials" aria-labelledby="cred-title">
-  <div class="container">
-    <h2 id="cred-title">Certifications &amp; education</h2>
-
-    <div class="cred-grid">
-      <div class="skill-card">
+<!-- ================= CREDENTIALS ================= -->
+<section class="band band-panel" id="credentials" aria-labelledby="cred-title">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="cred-title">Credentials</h2>
+    </div>
+    <div class="split-body creds">
+      <div>
         <h3>Certifications</h3>
-        <ul class="cred-list">
+        <ul>
           <li>Google Cloud Associate Cloud Engineer</li>
           <li>Google Cloud Associate Data Practitioner</li>
           <li>Google Cloud Digital Leader</li>
@@ -313,63 +260,33 @@
           <li>GitHub Copilot Certified</li>
         </ul>
       </div>
-      <div class="skill-card">
+      <div>
         <h3>Education</h3>
-        <p class="edu-degree">B.Tech, Computer Science &amp; Engineering</p>
-        <p>Mangalam College of Engineering, Kottayam, Kerala</p>
-        <p class="muted">2021 · CGPA 9.21</p>
+        <p>B.Tech in Computer Science and Engineering, Mangalam College of Engineering, Kottayam. Graduated 2021 with a CGPA of 9.21.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section class="section alt" id="contact" aria-labelledby="contact-title">
-  <div class="container contact-center">
-    <h2 id="contact-title">Let’s talk</h2>
-    <p class="contact-subtitle">
-      Open to international remote roles in IoT engineering, data engineering and cloud platforms.
-      Based in Kerala, India (IST, UTC+5:30).
-    </p>
-
-    <div class="contact-card">
-      <ul class="contact-list">
-        <li>
-          <a href="mailto:roshan6799thomas@gmail.com">
-            <svg aria-hidden="true"><use href="#i-mail"/></svg> roshan6799thomas@gmail.com
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/roshan-m-thomas/" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/roshanmthomas" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true"><use href="#i-github"/></svg> GitHub<span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </li>
-        <li>
-          <a href="tel:+917025701950">
-            <svg aria-hidden="true"><use href="#i-phone"/></svg> +91 70257 01950
-          </a>
-        </li>
-        <li class="location">
-          <svg aria-hidden="true"><use href="#i-pin"/></svg> Kottayam, Kerala, India · Remote
-        </li>
-      </ul>
-
-      <a href="resume.pdf" download="Roshan_M_Thomas_Resume.pdf" class="btn primary">
-        <svg aria-hidden="true"><use href="#i-download"/></svg> Download resume (PDF)
-      </a>
-    </div>
+<section class="band contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Hiring for a remote IoT or data role?</h2>
+    <p class="contact-lead">I already work remotely, from Kerala, India (UTC+5:30). Send me a note about the role and the team.</p>
+    <p class="contact-mail"><a href="mailto:roshan6799thomas@gmail.com">roshan6799thomas@gmail.com</a></p>
+    <ul class="contact-links">
+      <li><a href="https://www.linkedin.com/in/roshan-m-thomas/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/roshanmthomas" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a href="tel:+917025701950">+91 70257 01950</a></li>
+      <li><a href="resume.pdf" download="Roshan_M_Thomas_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <p>© <span id="year">2026</span> Roshan M Thomas</p>
+  <div class="wrap"><p>© <span id="year">2026</span> Roshan M Thomas</p></div>
 </footer>
 
 <script src="script.js" defer></script>
