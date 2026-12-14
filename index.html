@@ -231,6 +231,8 @@
           <li>Used <strong>Azure Data Explorer (KQL)</strong> for time-series analytics and historical trend analysis.</li>
           <li>Implemented event handling and threshold-based alerting for industrial monitoring.</li>
           <li>Developed Microsoft Copilot agents for knowledge-base access and governance documentation.</li>
+          <li>Integrated <strong>MQTT, OPC UA and Sparkplug B</strong> for industrial IoT connectivity.</li>
+          <li>Automated repetitive workflows, cutting manual effort by <strong>60%</strong>.</li>
         </ul>
       </li>
 
@@ -248,11 +250,10 @@
           <li>Routed device messages from <strong>Azure IoT Hub</strong> to multiple endpoints with message routing, and did the same on AWS with <strong>AWS IoT Core rules</strong>.</li>
           <li>Built <strong>custom Azure IoT Edge modules</strong> for offline telemetry storage at the edge, plus custom SQL modules for edge data processing.</li>
           <li>Built <strong>data aggregation jobs</strong> (15-minute and daily) and on-demand report generation jobs.</li>
+          <li>Received an <strong>achievement award</strong> for the container yard lane analytics solution.</li>
           <li>Built Python and <strong>PySpark</strong> ETL pipelines, improving telemetry data accuracy by <strong>90%</strong>.</li>
           <li>Built real-time stream-processing pipelines with <strong>Apache Kafka</strong> and Azure Event Hubs.</li>
           <li>Resolved distributed-processing bottlenecks, improving throughput by <strong>35%</strong>.</li>
-          <li>Automated repetitive workflows, cutting manual effort by <strong>60%</strong>.</li>
-          <li>Integrated <strong>MQTT, OPC UA and Sparkplug B</strong> for industrial IoT connectivity.</li>
           <li>Built dashboards for processed data, and <strong>Grafana</strong> dashboards for monitoring alongside Prometheus and the ELK Stack.</li>
           <li>Conducted 50+ code reviews.</li>
         </ul>
@@ -267,7 +268,22 @@
     <h2 id="proj-title">Selected projects</h2>
 
     <div class="project-grid">
+      <article class="project-card project-feature">
+        <p class="project-org">UST Global <span class="award">Achievement award</span></p>
+        <h3>Container Yard Lane Analytics</h3>
+        <p>An edge gateway with a camera and OCR model read the QR codes on containers in each lane and sent the results to Azure IoT Hub. A data processing job and a custom module then produced lane analytics:</p>
+        <ul class="project-points">
+          <li>In and out records for every container, across many lanes</li>
+          <li>Lane occupancy against thresholds, with alerts as a lane nears or passes capacity</li>
+          <li>FIFO ordering logic, with alerts for edge cases such as a whole lane being emptied at once</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies">
+          <li>Azure IoT Edge</li><li>OCR</li><li>Azure IoT Hub</li><li>Custom edge modules</li><li>Data processing jobs</li>
+        </ul>
+      </article>
+
       <article class="project-card">
+        <p class="project-org">ChargePoint</p>
         <h3>EV Charging Invoice Automation</h3>
         <p>Automated invoice-processing workflow that replaced manual Excel-based handling and gave Finance and Operations faster access to reporting.</p>
         <ul class="tags" aria-label="Technologies">
@@ -276,6 +292,7 @@
       </article>
 
       <article class="project-card">
+        <p class="project-org">Accenture</p>
         <h3>Industrial IoT Monitoring &amp; Analytics</h3>
         <p>Monitoring dashboards and data processing for industrial equipment, including telemetry analytics, event handling and threshold-based alerting.</p>
         <ul class="tags" aria-label="Technologies">
@@ -284,10 +301,35 @@
       </article>
 
       <article class="project-card">
-        <h3>Cloud IoT Data Engineering</h3>
-        <p>Ingestion and transformation pipelines for connected-device telemetry, with stream processing and monitoring across distributed systems.</p>
+        <p class="project-org">UST Global</p>
+        <h3>Cold Storage Monitoring Unit</h3>
+        <p>An edge gateway connected to temperature sensors, with a custom module that processes readings as they arrive, raises an event when temperature crosses a threshold, sends a periodic heartbeat, and keeps data in local storage while offline.</p>
         <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>PySpark</li><li>Kafka</li><li>Azure Event Hubs</li><li>AWS</li>
+          <li>Azure IoT Edge</li><li>Temperature sensors</li><li>Threshold alerting</li><li>Offline storage</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">UST Global</p>
+        <h3>Kiosk Monitoring</h3>
+        <p>Monitored every kiosk peripheral (barcode scanners, printers, monitors and mice) along with two critical services, and sent an event the moment a service stopped or a device failed.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Device monitoring</li><li>Event alerts</li><li>Azure IoT</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">UST Global</p>
+        <h3>Connected Worker Analytics</h3>
+        <p>A multi-tenant connected worker platform where each worker device sent a heartbeat every minute. I built the data jobs behind it:</p>
+        <ul class="project-points">
+          <li>15-minute aggregation of all heartbeats, with statistics and heartbeat failures per worker</li>
+          <li>Badge records driven by those aggregates, including an automatic badge-out at the end of the day</li>
+          <li>Daily aggregation, step counts and on-demand report generation</li>
+          <li>A gamification feature for workers</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies">
+          <li>Multi-tenant architecture</li><li>Aggregation jobs</li><li>Heartbeat telemetry</li><li>Reporting</li>
         </ul>
       </article>
     </div>
@@ -375,16 +417,16 @@
         </div>
         <div class="pt-key-info">
           <p class="pt-key-group" id="ptKeyGroup">Protocols</p>
-          <p class="pt-key-used" id="ptKeyUsed">Used at UST Global</p>
+          <p class="pt-key-used" id="ptKeyUsed">Used at Accenture</p>
         </div>
       </div>
 
       <ol class="pt-grid" aria-label="Technology elements by group">
         <li class="pt-col" style="--c:2">
           <ul class="pt-tiles odd">
-            <li><button type="button" class="el g-proto" data-group="proto" data-name="MQTT" data-group-label="Protocols" data-used="UST Global" aria-label="MQTT, Protocols"><span class="el-num">1</span><span class="el-sym">Mq</span><span class="el-name">MQTT</span></button></li>
-            <li><button type="button" class="el g-proto" data-group="proto" data-name="Sparkplug B" data-group-label="Protocols" data-used="UST Global" aria-label="Sparkplug B, Protocols"><span class="el-num">2</span><span class="el-sym">Sp</span><span class="el-name">Sparkplug B</span></button></li>
-            <li><button type="button" class="el g-proto" data-group="proto" data-name="OPC UA" data-group-label="Protocols" data-used="UST Global" aria-label="OPC UA, Protocols"><span class="el-num">3</span><span class="el-sym">Op</span><span class="el-name">OPC UA</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="MQTT" data-group-label="Protocols" data-used="Accenture" aria-label="MQTT, Protocols"><span class="el-num">1</span><span class="el-sym">Mq</span><span class="el-name">MQTT</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="Sparkplug B" data-group-label="Protocols" data-used="Accenture" aria-label="Sparkplug B, Protocols"><span class="el-num">2</span><span class="el-sym">Sp</span><span class="el-name">Sparkplug B</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="OPC UA" data-group-label="Protocols" data-used="Accenture" aria-label="OPC UA, Protocols"><span class="el-num">3</span><span class="el-sym">Op</span><span class="el-name">OPC UA</span></button></li>
             <li><button type="button" class="el g-proto" data-group="proto" data-name="AMQP" data-group-label="Protocols" aria-label="AMQP, Protocols"><span class="el-num">4</span><span class="el-sym">Am</span><span class="el-name">AMQP</span></button></li>
             <li><button type="button" class="el g-proto" data-group="proto" data-name="CoAP" data-group-label="Protocols" aria-label="CoAP, Protocols"><span class="el-num">5</span><span class="el-sym">Co</span><span class="el-name">CoAP</span></button></li>
             <li><button type="button" class="el g-proto" data-group="proto" data-name="HTTP / HTTPS" data-group-label="Protocols" aria-label="HTTP / HTTPS, Protocols"><span class="el-num">6</span><span class="el-sym">Ht</span><span class="el-name">HTTP / HTTPS</span></button></li>
