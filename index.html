@@ -211,8 +211,9 @@
           <li>Designed an invoice automation solution integrating <strong>AWS Lambda, Snowflake and Tableau</strong>, replacing manual Excel-based processing and improving financial reporting. Invoices arrive through REST APIs (Docker on <strong>AWS EC2</strong>) and by email, which an <strong>AI workflow</strong> processes.</li>
           <li>Drive pool utilisation and cost optimisation initiatives, contributing to a reported <strong>30% reduction in operational costs</strong>.</li>
           <li>Optimise each carrier's costs at the end of every billing cycle to avoid expensive overages, using a custom <strong>Claude skill</strong> and Claude Code.</li>
-          <li>Built a <strong>carrier API integration</strong> that surfaces RADIUS session data, outages and hourly device disconnects.</li>
-          <li>Built a <strong>device inventory layer</strong> and handle <strong>SMS-based device troubleshooting</strong>.</li>
+          <li>Built a <strong>multi-carrier SIM device inventory</strong> (Cisco Jasper and Sierra AirVantage) with incremental 15-minute syncs, change detection and atomic S3 publication, used as the source of truth by downstream jobs.</li>
+          <li>Built carrier API integrations for <strong>SIM session and IP allocation audits</strong> (RADIUS data, outages, hourly disconnects) and <strong>per-device data usage</strong> reporting.</li>
+          <li>Designed and built <strong>SMS-based troubleshooting</strong> for offline charging stations: an SMS sent through carrier APIs or the carrier portal reaches the station's SIM, where my Python module authenticates it, runs the requested command and sends the output back by SMS or webhook.</li>
           <li>Lead technical investigation and root cause analysis with Engineering, Product, Operations and external stakeholders.</li>
           <li>Evaluate carrier connectivity rates and terms, and support new-carrier evaluation and onboarding.</li>
           <li>Build Tableau dashboards on Snowflake and PostgreSQL for operational and financial insight to senior leadership.</li>
@@ -231,7 +232,7 @@
         <ul>
           <li>Built real-time industrial monitoring dashboards in <strong>Ignition SCADA</strong>, improving incident detection and operator response times by <strong>40%</strong>.</li>
           <li>Designed <strong>Ignition Vision</strong> dashboards to each customer's plant-level requirements, and created <strong>UDTs</strong> for all data received from the MQTT brokers.</li>
-          <li>Built <strong>Python Docker modules</strong> that transform messages from the tag server into the standardised payload format the client's platform accepts.</li>
+          <li>Built <strong>Python Docker modules</strong> that transform messages from the Ignition tag server, where I managed the UDT tags, into the standardised payload format the client's platform accepts.</li>
           <li>Designed scalable data-routing frameworks for distributed IoT systems and telemetry processing.</li>
           <li>Used <strong>Azure Data Explorer (KQL)</strong> for time-series analytics and historical trend analysis.</li>
           <li>Implemented event handling and threshold-based alerting for industrial monitoring.</li>
@@ -254,13 +255,13 @@
           <li>Designed <strong>multi-cloud IoT architectures</strong> on Azure and AWS, working with Azure IoT Hub, IoT Edge modules and devices, and AWS IoT Core devices.</li>
           <li>Routed device messages from <strong>Azure IoT Hub</strong> to multiple endpoints with message routing, and did the same on AWS with <strong>AWS IoT Core rules</strong>.</li>
           <li>Built a <strong>generic JSON parser</strong> that converts any incoming JSON structure into the platform's supported format.</li>
-          <li>Built <strong>custom Azure IoT Edge modules</strong> for offline telemetry storage at the edge, plus custom SQL modules for edge data processing.</li>
+          <li>Built <strong>custom Azure IoT Edge modules</strong>, including custom telemetry modules and offline telemetry storage at the edge.</li>
           <li>Built <strong>data aggregation jobs</strong> (15-minute and daily) and on-demand report generation jobs.</li>
-          <li>Received an <strong>achievement award</strong> for the container yard lane analytics solution.</li>
+          <li>Won an <strong>Innovation Award</strong> for the container yard lane analytics solution, which I built on my own and owned end to end.</li>
           <li>Built Python and <strong>PySpark</strong> ETL pipelines, improving telemetry data accuracy by <strong>90%</strong>.</li>
           <li>Built real-time stream-processing pipelines with <strong>Apache Kafka</strong> and Azure Event Hubs.</li>
           <li>Resolved distributed-processing bottlenecks, improving throughput by <strong>35%</strong>.</li>
-          <li>Built dashboards for processed data, and <strong>Grafana</strong> dashboards for monitoring alongside Prometheus and the ELK Stack.</li>
+          <li>Built <strong>Kibana</strong> dashboards on Elasticsearch to track platform latency and throughput and to troubleshoot data, with MongoDB holding the business rules; used Grafana and Prometheus for monitoring.</li>
           <li>Conducted 50+ code reviews.</li>
         </ul>
       </li>
@@ -275,9 +276,9 @@
 
     <div class="project-grid">
       <article class="project-card project-feature">
-        <p class="project-org">UST Global <span class="award">Achievement award</span></p>
+        <p class="project-org">UST Global <span class="award">Innovation Award</span></p>
         <h3>Container Yard Lane Analytics</h3>
-        <p>An edge gateway with a camera and OCR model read the QR codes on containers in each lane and sent the results to Azure IoT Hub. A data processing job and a custom module then produced lane analytics:</p>
+        <p>I built this on my own and owned it end to end. An edge gateway with a camera and OCR model read the QR codes on containers in each lane and sent the results to Azure IoT Hub. A data processing job and a custom module then produced lane analytics:</p>
         <ul class="project-points">
           <li>In and out records for every container, across many lanes</li>
           <li>Lane occupancy against thresholds, with alerts as a lane nears or passes capacity</li>
@@ -290,28 +291,57 @@
 
       <article class="project-card">
         <p class="project-org">ChargePoint</p>
-        <h3>EV Charging Invoice Automation</h3>
-        <p>Automated invoice processing that replaced manual Excel-based handling and gave Finance and Operations faster reporting. Invoices come in two ways: through REST APIs running in Docker on EC2, and by email, handled by an AI workflow.</p>
+        <h3>Carrier Invoice Billing Platform</h3>
+        <p>Monthly ingestion of IoT connectivity invoices from every carrier, replacing manual Excel work for Finance and Operations.</p>
+        <ul class="project-points">
+          <li>Pulls invoices from carrier SOAP and REST APIs (Docker on EC2) and parses three carrier PDF formats; emailed invoices go through an AI workflow</li>
+          <li>Normalises each invoice into a canonical, decimal-exact record with line items, tax, discounts, FX provenance, checksums and reconciliation</li>
+          <li>Publishes to a shared S3 workbook with conditional writes, a versioned ledger, preflight checks and audited re-runs, feeding Snowflake and Tableau reporting</li>
+        </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>AWS Lambda</li><li>AWS EC2</li><li>Docker</li><li>AI workflow</li><li>Snowflake</li><li>Tableau</li>
+          <li>Python</li><li>SOAP / REST</li><li>PDF parsing</li><li>AWS S3</li><li>AWS EC2</li><li>AWS Lambda</li><li>Snowflake</li><li>Tableau</li>
+        </ul>
+      </article>
+
+      <article class="project-card project-feature">
+        <p class="project-org">ChargePoint</p>
+        <h3>Multi-Carrier SIM Device Inventory</h3>
+        <p>The single source of truth for every SIM and device across carriers, which the data platform and my other carrier jobs build on.</p>
+        <ul class="project-points">
+          <li>Extracts full device and SIM lifecycles from Cisco IoT Control Center (Jasper) carriers and Sierra Wireless AirVantage</li>
+          <li>Validates, normalises and deterministically de-duplicates records into one schema, with quality gates that block bad commits</li>
+          <li>Detects lifecycle changes (newly activated, suspended, deactivated, reactivated) with incremental 15-minute syncs and periodic full reconciliation</li>
+          <li>Publishes atomically to S3 with manifests and latest pointers, plus an Excel summary; runs as cron jobs on EC2</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Carrier APIs</li><li>AWS S3</li><li>AWS EC2</li><li>Cron</li><li>Data quality</li><li>Change detection</li>
         </ul>
       </article>
 
       <article class="project-card">
         <p class="project-org">ChargePoint</p>
-        <h3>Carrier Cost Optimisation</h3>
-        <p>At the end of each billing cycle, I optimise every connectivity carrier's plans and pools so devices stay within allowances and avoid costly overages. I built a custom Claude skill for the analysis and run it with Claude Code.</p>
+        <h3>SIM Session &amp; IP Allocation Audit</h3>
+        <p>Audits the live data session and IP allocation of every eligible SIM, carrier by carrier, using the central inventory and each carrier's session API. It surfaces RADIUS session data, outages and hourly disconnects, and never reports a failed lookup as an inactive session.</p>
         <ul class="tags" aria-label="Technologies">
-          <li>Claude Code</li><li>Claude skills</li><li>Carrier billing</li><li>Cost optimisation</li>
+          <li>Python</li><li>Carrier APIs</li><li>RADIUS</li><li>AWS S3</li>
         </ul>
       </article>
 
       <article class="project-card">
         <p class="project-org">ChargePoint</p>
-        <h3>Carrier Connectivity Insights</h3>
-        <p>A carrier API integration that pulls RADIUS session data, so the team can see when an outage happens and how many devices disconnected in a given hour.</p>
+        <h3>SIM Data Usage &amp; Cost Optimisation</h3>
+        <p>Per-device data usage from each carrier's usage API, written to JSON and Excel reports and published to S3. At the end of every billing cycle I use it to optimise each carrier's plans and pools and avoid costly overages, with a custom Claude skill run through Claude Code.</p>
         <ul class="tags" aria-label="Technologies">
-          <li>Carrier APIs</li><li>RADIUS</li><li>Outage detection</li>
+          <li>Python</li><li>Carrier usage APIs</li><li>AWS S3</li><li>Claude Code</li><li>Claude skills</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">ChargePoint</p>
+        <h3>SMS Troubleshooting for Offline Stations</h3>
+        <p>When a charging station goes offline it can't be reached remotely, but its SIM still receives SMS. I designed and built the flow end to end: an SMS goes out through carrier APIs or the carrier portal, a Python module on the station authenticates it and runs the requested command, and the output comes back by SMS or webhook.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Cellular SMS</li><li>Carrier APIs</li><li>Webhooks</li>
         </ul>
       </article>
 
@@ -342,9 +372,9 @@
       <article class="project-card">
         <p class="project-org">UST Global</p>
         <h3>Kiosk Monitoring</h3>
-        <p>Monitored every kiosk peripheral (barcode scanners, printers, monitors and mice) along with two critical services, and sent an event the moment a service stopped or a device failed.</p>
+        <p>Monitored every peripheral on Windows kiosks (barcode scanners, printers, monitors and mice) along with two critical Windows services. The moment a service stopped or a device failed, the edge gateway raised an event that went to Azure IoT Hub and, through message routing, on to Azure Event Hubs and the platform.</p>
         <ul class="tags" aria-label="Technologies">
-          <li>Device monitoring</li><li>Event alerts</li><li>Azure IoT</li>
+          <li>Windows</li><li>Azure IoT Edge</li><li>Azure IoT Hub</li><li>Message routing</li><li>Azure Event Hubs</li>
         </ul>
       </article>
 
@@ -360,11 +390,11 @@
       <article class="project-card project-wide">
         <p class="project-org">UST Global</p>
         <h3>Connected Worker Analytics</h3>
-        <p>A multi-tenant connected worker platform where each worker device sent a heartbeat every minute. I built the data jobs behind it:</p>
+        <p>A multi-tenant platform for workers on construction sites, where each worker device sent a heartbeat every minute. It recorded each worker's full lifecycle: badge-in and badge-out, zones, steps and activities. I built the data jobs behind it:</p>
         <ul class="project-points">
           <li>15-minute aggregation of all heartbeats, with statistics and heartbeat failures per worker</li>
-          <li>Badge records driven by those aggregates, including an automatic badge-out at the end of the day</li>
-          <li>Daily aggregation, step counts and on-demand report generation</li>
+          <li>Shift handling for 12-hour shifts: when a shift crosses midnight, the job closes the day with an automatic badge-out and opens a new badge-in record for the next day</li>
+          <li>Daily aggregation of each worker's lifecycle across zones, steps and activities, plus on-demand reports</li>
           <li>A gamification feature for workers</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
