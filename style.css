@@ -2029,3 +2029,314 @@ h2 {
 .project-wide .project-points { columns: 2; column-gap: 2.5rem; }
 .project-wide .project-points li { break-inside: avoid; margin-bottom: 0.35rem; }
 @media (max-width: 640px) { .project-wide .project-points { columns: 1; } }
+
+/* =========================================================
+   CAREER CURRENT
+   A current flows down the experience wire as you scroll.
+   Each role powers on, and pops in, when the current reaches
+   its node. Without JS or with reduced motion, everything is
+   simply shown powered.
+   ========================================================= */
+.career-flow {
+  --flow: 1;
+  position: relative;
+}
+
+.career-flow .data-bus::before { display: none; }
+
+.flow-wire {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--iot) 16%, transparent);
+  pointer-events: none;
+}
+
+.flow-fill {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--flow) * 100%);
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(180deg, #fff 0 6px, transparent 6px 48px),
+    linear-gradient(180deg, var(--led), var(--iot));
+  background-size: 100% 48px, 100% 100%;
+  box-shadow: 0 0 10px var(--iot), 0 0 22px color-mix(in srgb, var(--iot) 50%, transparent);
+  animation: current 0.9s linear infinite;
+}
+
+[data-theme="light"] .flow-fill {
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.9) 0 6px, transparent 6px 48px),
+    linear-gradient(180deg, var(--led), var(--iot));
+  background-size: 100% 48px, 100% 100%;
+}
+
+@keyframes current {
+  to { background-position: 0 48px, 0 0; }
+}
+
+.flow-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--flow) * 100%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--iot), 0 0 18px 4px var(--iot), 0 0 40px 10px color-mix(in srgb, var(--iot) 40%, transparent);
+  opacity: calc(1 - var(--done, 0));
+  transition: opacity 0.4s ease;
+}
+
+.flow-head::before,
+.flow-head::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid var(--iot);
+  animation: spark 1.2s ease-out infinite;
+}
+
+.flow-head::after { animation-delay: 0.6s; }
+
+@keyframes spark {
+  from { transform: scale(0.4); opacity: 0.9; }
+  to   { transform: scale(1.6); opacity: 0; }
+}
+
+/* nodes: dark until the current arrives */
+.career-flow .data-bus > .experience-card::before,
+.career-flow .data-bus > .experience-card:first-child::before {
+  background: var(--bg-alt);
+  border-color: color-mix(in srgb, var(--iot) 45%, var(--border));
+  box-shadow: none;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.career-flow .data-bus > .experience-card::after {
+  background: color-mix(in srgb, var(--iot) 30%, transparent);
+  transition: background-color 0.35s ease 0.1s, box-shadow 0.35s ease 0.1s;
+}
+
+.career-flow .data-bus > .experience-card.powered::before {
+  background: var(--led);
+  border-color: var(--led);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--led) 22%, transparent), 0 0 14px var(--led);
+  animation: node-on 0.6s ease-out;
+}
+
+.career-flow .data-bus > .experience-card.powered::after {
+  background: var(--led);
+  box-shadow: 0 0 8px var(--led);
+}
+
+@keyframes node-on {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--led) 70%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent, 0 0 14px var(--led); }
+}
+
+/* roles pop in when powered */
+.js .career-flow.live .experience-card {
+  opacity: 0.25;
+  translate: 22px 0;
+  scale: 0.97;
+  filter: saturate(0.3);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease, border-color 0.6s ease;
+}
+
+.js .career-flow.live .experience-card.powered {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+  border-color: color-mix(in srgb, var(--led) 35%, var(--border));
+}
+
+/* origin of the career: graduation */
+.flow-origin {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-left: 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.flow-origin::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  border: 2px solid var(--iot);
+  background: var(--bg-alt);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.career-flow.complete .flow-origin::before,
+.career-flow:not(.live) .flow-origin::before {
+  background: var(--iot);
+  box-shadow: 0 0 12px var(--iot);
+}
+
+.flow-origin-year {
+  margin-right: 0.6rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: var(--iot);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .flow-wire { left: 7px; }
+  .flow-origin { padding-left: 32px; }
+  .flow-origin::before { left: 1px; }
+}
+
+/* =========================================================
+   CARD SPOTLIGHT
+   A soft light and a lit border follow the pointer across
+   every card. Only for a fine pointer that can hover.
+   ========================================================= */
+@media (hover: hover) and (pointer: fine) {
+  .fx {
+    --edge: var(--border);
+    background:
+      radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--iot) 8%, transparent), transparent 60%) padding-box,
+      linear-gradient(var(--card), var(--card)) padding-box,
+      radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), var(--iot), var(--edge) 70%) border-box;
+    border-color: transparent;
+  }
+
+  .rec-card.fx { --edge: color-mix(in srgb, var(--iot) 25%, var(--border)); }
+  .experience-card.fx.powered { --edge: color-mix(in srgb, var(--led) 35%, var(--border)); }
+
+  .fx:hover,
+  .js .career-flow.live .experience-card.fx.powered {
+    border-color: transparent;
+  }
+
+  .project-card.fx,
+  .rec-card.fx,
+  .skill-card.fx {
+    transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0s, 0s, var(--d, 0s), var(--d, 0s);
+  }
+
+  .project-card.fx:hover,
+  .rec-card.fx:hover,
+  .skill-card.fx:hover {
+    transform: none;
+    translate: 0 -4px;
+    box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--iot) 10%, transparent), 0 18px 40px -20px color-mix(in srgb, var(--iot) 45%, transparent);
+  }
+}
+
+/* =========================================================
+   IOT CURSOR
+   A precise dot, a lagging sensor ring and a short signal
+   trace. Over links and buttons the ring locks on as a
+   diamond; a click sends out a ping.
+   ========================================================= */
+.has-iot-cursor,
+.has-iot-cursor * {
+  cursor: none !important;
+}
+
+.cur-trace,
+.cur-dot,
+.cur-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cur-trace {
+  width: 100vw;
+  height: 100vh;
+}
+
+.cur-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--iot);
+  box-shadow: 0 0 8px var(--iot);
+}
+
+.cur-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--iot) 70%, transparent);
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, border-radius 0.25s ease,
+    rotate 0.3s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.2s ease;
+}
+
+/* four sensor ticks */
+.cur-ring::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  background:
+    linear-gradient(var(--iot), var(--iot)) top center / 1.5px 5px,
+    linear-gradient(var(--iot), var(--iot)) bottom center / 1.5px 5px,
+    linear-gradient(var(--iot), var(--iot)) left center / 5px 1.5px,
+    linear-gradient(var(--iot), var(--iot)) right center / 5px 1.5px;
+  background-repeat: no-repeat;
+  animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+  to { rotate: 360deg; }
+}
+
+.cur-ring.lock {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 6px;
+  rotate: 45deg;
+  border-color: var(--led);
+  background: color-mix(in srgb, var(--led) 10%, transparent);
+}
+
+.cur-ring.lock::before { animation-duration: 1.5s; }
+
+.cur-ring.away,
+.cur-dot.away { opacity: 0; }
+
+.cur-ping {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  border: 2px solid var(--iot);
+  pointer-events: none;
+  z-index: 9998;
+  animation: ping 0.7s ease-out forwards;
+}
+
+@keyframes ping {
+  to { transform: scale(5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-fill,
+  .flow-head::before,
+  .flow-head::after { animation: none; }
+  .flow-head { display: none; }
+}
