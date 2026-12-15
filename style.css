@@ -1467,7 +1467,6 @@ h2 {
 }
 
 .el {
-  --tile: 100%;
   position: relative;
   width: 100%;
   aspect-ratio: 1;
@@ -1649,3 +1648,384 @@ h2 {
 #skills .section-subtitle {
   margin-bottom: 1.25rem;
 }
+
+/* =========================================================
+   RECOMMENDATIONS
+   Each card reads like a received message: an inbound packet
+   line runs along its top edge.
+   ========================================================= */
+.rec-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+
+.rec-lead {
+  grid-row: span 2;
+}
+
+.rec-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 2rem 1.75rem 1.75rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--iot) 25%, var(--border));
+  background: var(--card);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.rec-card::before {
+  content: "“";
+  position: absolute;
+  top: -0.6rem;
+  right: 1.25rem;
+  font-size: 7rem;
+  line-height: 1;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--iot));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* inbound packet travelling along the top edge */
+.rec-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background:
+    linear-gradient(90deg, transparent, var(--iot), transparent) no-repeat,
+    color-mix(in srgb, var(--iot) 15%, transparent);
+  background-size: 30% 100%, 100% 100%;
+  background-position: -30% 0, 0 0;
+  animation: inbound 4s linear infinite;
+}
+
+.rec-card:nth-child(2)::after { animation-delay: 1.3s; }
+.rec-card:nth-child(3)::after { animation-delay: 2.6s; }
+
+@keyframes inbound {
+  to { background-position: 130% 0, 0 0; }
+}
+
+.rec-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--iot) 55%, var(--border));
+  box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--iot) 60%, transparent);
+}
+
+.rec-card blockquote {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  line-height: 1.7;
+}
+
+.rec-lead blockquote {
+  font-size: 1.05rem;
+}
+
+.rec-who {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border);
+}
+
+.rec-who > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.rec-avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--iot));
+}
+
+.rec-title {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.rec-rel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--iot);
+}
+
+.rec-rel .led {
+  width: 7px;
+  height: 7px;
+}
+
+@media (max-width: 900px) {
+  .rec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rec-lead {
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-card::after {
+    animation: none;
+  }
+}
+
+.rec-grid { margin-top: 1.75rem; }
+.rec-card::before { top: -1.4rem; opacity: 0.22; }
+.rec-card blockquote { padding-right: 1.75rem; }
+
+/* =========================================================
+   PERIODIC TABLE v2: 9 groups, ~67 elements
+   Main block: groups as columns (bigger groups take two
+   columns), bottom-aligned like a real periodic table.
+   AI and DevOps sit in two detached rows underneath, like
+   the lanthanide and actinide rows.
+   ========================================================= */
+.g-proto  { --g: #e879f9; }
+.g-devops { --g: #f87171; }
+[data-theme="light"] .g-proto  { --g: #a21caf; }
+[data-theme="light"] .g-devops { --g: #b91c1c; }
+
+.periodic {
+  --tile: min(80px, calc((100vw - 150px) / 14));
+  display: block;
+}
+
+.pt-key {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 1.75rem;
+}
+
+.pt-key-tile {
+  width: 130px;
+}
+
+.pt-key-tile .el-sym { font-size: 2.6rem; }
+
+.pt-grid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.pt-col {
+  flex: none;
+}
+
+.pt-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--c), var(--tile));
+  gap: 6px;
+}
+
+.pt-tiles.odd > li:first-child {
+  grid-column: 2;
+}
+
+.el {
+  width: var(--tile);
+  max-width: none;
+  padding: 5px 6px;
+  border-radius: 8px;
+}
+
+.el-num { font-size: 0.58rem; }
+
+.el-sym {
+  font-size: calc(var(--tile) * 0.3);
+}
+
+.el-name {
+  font-size: 0.56rem;
+  line-height: 1.1;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.pt-detached {
+  display: grid;
+  gap: 6px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border);
+}
+
+.pt-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pt-row-label {
+  flex: none;
+  width: calc(var(--tile) * 2 + 18px);
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--g);
+}
+
+.pt-row-tiles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* phones and narrow tablets: one wrapping grid, group order kept */
+@media (max-width: 1000px) {
+  .periodic {
+    --tile: auto;
+  }
+
+  .pt-grid,
+  .pt-row-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+  }
+
+  .pt-col,
+  .pt-tiles {
+    display: contents;
+  }
+
+  .pt-tiles.odd > li:first-child {
+    grid-column: auto;
+  }
+
+  .el {
+    width: 100%;
+  }
+
+  .el-sym { font-size: 1.3rem; }
+
+  .pt-row {
+    display: grid;
+    gap: 8px;
+  }
+
+  .pt-row-label {
+    width: auto;
+    text-align: left;
+  }
+}
+
+.pt-key-tile {
+  width: 150px;
+}
+
+.pt-key-tile .el-name {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+/* ---- project cards: employer label, award badge, feature card ---- */
+.project-org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--iot);
+}
+
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #fbbf24;
+  border: 1px solid color-mix(in srgb, #fbbf24 45%, transparent);
+  background: color-mix(in srgb, #fbbf24 12%, transparent);
+}
+
+[data-theme="light"] .award {
+  color: #a16207;
+  border-color: color-mix(in srgb, #a16207 40%, transparent);
+  background: color-mix(in srgb, #a16207 8%, transparent);
+}
+
+.award::before {
+  content: "\2605";
+}
+
+.project-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.project-feature {
+  grid-column: span 2;
+  border-color: color-mix(in srgb, #fbbf24 35%, var(--border));
+}
+
+.project-points {
+  margin: -0.4rem 0 1.2rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.project-points li + li {
+  margin-top: 0.35rem;
+}
+
+.project-points li::marker {
+  color: var(--iot);
+}
+
+@media (max-width: 1000px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-feature {
+    grid-column: auto;
+  }
+}
+
+.project-wide { grid-column: 1 / -1; }
+.project-wide .project-points { columns: 2; column-gap: 2.5rem; }
+.project-wide .project-points li { break-inside: avoid; margin-bottom: 0.35rem; }
+@media (max-width: 640px) { .project-wide .project-points { columns: 1; } }

@@ -85,6 +85,7 @@
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#recommendations">Recommendations</a>
       <a href="#skills">Skills</a>
       <a href="#credentials">Certifications</a>
       <a href="#contact">Contact</a>
@@ -207,8 +208,12 @@
         </div>
         <ul>
           <li>Level 4 subject matter expert for complex production incidents, system reliability and operational performance across EV charging operations.</li>
-          <li>Designed an invoice automation solution integrating <strong>AWS Lambda, Snowflake and Tableau</strong>, replacing manual Excel-based processing and improving financial reporting.</li>
+          <li>Designed an invoice automation solution integrating <strong>AWS Lambda, Snowflake and Tableau</strong>, replacing manual Excel-based processing and improving financial reporting. Invoices arrive through REST APIs (Docker on <strong>AWS EC2</strong>) and by email, which an <strong>AI workflow</strong> processes.</li>
           <li>Drive pool utilisation and cost optimisation initiatives, contributing to a reported <strong>30% reduction in operational costs</strong>.</li>
+          <li>Optimise each carrier's costs at the end of every billing cycle to avoid expensive overages, using a custom <strong>Claude skill</strong> and Claude Code.</li>
+          <li>Built a <strong>multi-carrier SIM device inventory</strong> (Cisco Jasper and Sierra AirVantage) with incremental 15-minute syncs, change detection and atomic S3 publication, used as the source of truth by downstream jobs.</li>
+          <li>Built carrier API integrations for <strong>SIM session and IP allocation audits</strong> (RADIUS data, outages, hourly disconnects) and <strong>per-device data usage</strong> reporting.</li>
+          <li>Designed and built <strong>SMS-based troubleshooting</strong> for offline charging stations: an SMS sent through carrier APIs or the carrier portal reaches the station's SIM, where my Python module authenticates it, runs the requested command and sends the output back by SMS or webhook.</li>
           <li>Lead technical investigation and root cause analysis with Engineering, Product, Operations and external stakeholders.</li>
           <li>Evaluate carrier connectivity rates and terms, and support new-carrier evaluation and onboarding.</li>
           <li>Build Tableau dashboards on Snowflake and PostgreSQL for operational and financial insight to senior leadership.</li>
@@ -226,10 +231,14 @@
         </div>
         <ul>
           <li>Built real-time industrial monitoring dashboards in <strong>Ignition SCADA</strong>, improving incident detection and operator response times by <strong>40%</strong>.</li>
+          <li>Designed <strong>Ignition Vision</strong> dashboards to each customer's plant-level requirements, and created <strong>UDTs</strong> for all data received from the MQTT brokers.</li>
+          <li>Built <strong>Python Docker modules</strong> that transform messages from the Ignition tag server, where I managed the UDT tags, into the standardised payload format the client's platform accepts.</li>
           <li>Designed scalable data-routing frameworks for distributed IoT systems and telemetry processing.</li>
           <li>Used <strong>Azure Data Explorer (KQL)</strong> for time-series analytics and historical trend analysis.</li>
           <li>Implemented event handling and threshold-based alerting for industrial monitoring.</li>
           <li>Developed Microsoft Copilot agents for knowledge-base access and governance documentation.</li>
+          <li>Integrated <strong>MQTT, OPC UA and Sparkplug B</strong> for industrial IoT connectivity, including working with Sparkplug B messages and metrics.</li>
+          <li>Automated repetitive workflows, cutting manual effort by <strong>60%</strong>.</li>
         </ul>
       </li>
 
@@ -243,12 +252,17 @@
         </div>
         <ul>
           <li>Delivered <strong>5+ concurrent IoT data solutions</strong> across Azure and AWS.</li>
+          <li>Designed <strong>multi-cloud IoT architectures</strong> on Azure and AWS, working with Azure IoT Hub, IoT Edge modules and devices, and AWS IoT Core devices.</li>
+          <li>Routed device messages from <strong>Azure IoT Hub</strong> to multiple endpoints with message routing, and did the same on AWS with <strong>AWS IoT Core rules</strong>.</li>
+          <li>Built a <strong>generic JSON parser</strong> that converts any incoming JSON structure into the platform's supported format.</li>
+          <li>Built <strong>custom Azure IoT Edge modules</strong>, including custom telemetry modules and offline telemetry storage at the edge.</li>
+          <li>Built <strong>data aggregation jobs</strong> (15-minute and daily) and on-demand report generation jobs.</li>
+          <li>Won an <strong>Innovation Award</strong> for the container yard lane analytics solution, which I built on my own and owned end to end.</li>
           <li>Built Python and <strong>PySpark</strong> ETL pipelines, improving telemetry data accuracy by <strong>90%</strong>.</li>
           <li>Built real-time stream-processing pipelines with <strong>Apache Kafka</strong> and Azure Event Hubs.</li>
           <li>Resolved distributed-processing bottlenecks, improving throughput by <strong>35%</strong>.</li>
-          <li>Automated repetitive workflows, cutting manual effort by <strong>60%</strong>.</li>
-          <li>Integrated <strong>MQTT, OPC UA and Sparkplug B</strong> for industrial IoT connectivity.</li>
-          <li>Set up observability with Grafana, Prometheus and the ELK Stack; conducted 50+ code reviews.</li>
+          <li>Built <strong>Kibana</strong> dashboards on Elasticsearch to track platform latency and throughput and to troubleshoot data, with MongoDB holding the business rules; used Grafana and Prometheus for monitoring.</li>
+          <li>Conducted 50+ code reviews.</li>
         </ul>
       </li>
     </ol>
@@ -261,29 +275,186 @@
     <h2 id="proj-title">Selected projects</h2>
 
     <div class="project-grid">
-      <article class="project-card">
-        <h3>EV Charging Invoice Automation</h3>
-        <p>Automated invoice-processing workflow that replaced manual Excel-based handling and gave Finance and Operations faster access to reporting.</p>
+      <article class="project-card project-feature">
+        <p class="project-org">UST Global <span class="award">Innovation Award</span></p>
+        <h3>Container Yard Lane Analytics</h3>
+        <p>I built this on my own and owned it end to end. An edge gateway with a camera and OCR model read the QR codes on containers in each lane and sent the results to Azure IoT Hub. A data processing job and a custom module then produced lane analytics:</p>
+        <ul class="project-points">
+          <li>In and out records for every container, across many lanes</li>
+          <li>Lane occupancy against thresholds, with alerts as a lane nears or passes capacity</li>
+          <li>FIFO ordering logic, with alerts for edge cases such as a whole lane being emptied at once</li>
+        </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>AWS Lambda</li><li>Snowflake</li><li>Tableau</li><li>SQL</li>
+          <li>Azure IoT Edge</li><li>OCR</li><li>Azure IoT Hub</li><li>Custom edge modules</li><li>Data processing jobs</li>
         </ul>
       </article>
 
       <article class="project-card">
+        <p class="project-org">ChargePoint</p>
+        <h3>Carrier Invoice Billing Platform</h3>
+        <p>Monthly ingestion of IoT connectivity invoices from every carrier, replacing manual Excel work for Finance and Operations.</p>
+        <ul class="project-points">
+          <li>Pulls invoices from carrier SOAP and REST APIs (Docker on EC2) and parses three carrier PDF formats; emailed invoices go through an AI workflow</li>
+          <li>Normalises each invoice into a canonical, decimal-exact record with line items, tax, discounts, FX provenance, checksums and reconciliation</li>
+          <li>Publishes to a shared S3 workbook with conditional writes, a versioned ledger, preflight checks and audited re-runs, feeding Snowflake and Tableau reporting</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>SOAP / REST</li><li>PDF parsing</li><li>AWS S3</li><li>AWS EC2</li><li>AWS Lambda</li><li>Snowflake</li><li>Tableau</li>
+        </ul>
+      </article>
+
+      <article class="project-card project-feature">
+        <p class="project-org">ChargePoint</p>
+        <h3>Multi-Carrier SIM Device Inventory</h3>
+        <p>The single source of truth for every SIM and device across carriers, which the data platform and my other carrier jobs build on.</p>
+        <ul class="project-points">
+          <li>Extracts full device and SIM lifecycles from Cisco IoT Control Center (Jasper) carriers and Sierra Wireless AirVantage</li>
+          <li>Validates, normalises and deterministically de-duplicates records into one schema, with quality gates that block bad commits</li>
+          <li>Detects lifecycle changes (newly activated, suspended, deactivated, reactivated) with incremental 15-minute syncs and periodic full reconciliation</li>
+          <li>Publishes atomically to S3 with manifests and latest pointers, plus an Excel summary; runs as cron jobs on EC2</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Carrier APIs</li><li>AWS S3</li><li>AWS EC2</li><li>Cron</li><li>Data quality</li><li>Change detection</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">ChargePoint</p>
+        <h3>SIM Session &amp; IP Allocation Audit</h3>
+        <p>Audits the live data session and IP allocation of every eligible SIM, carrier by carrier, using the central inventory and each carrier's session API. It surfaces RADIUS session data, outages and hourly disconnects, and never reports a failed lookup as an inactive session.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Carrier APIs</li><li>RADIUS</li><li>AWS S3</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">ChargePoint</p>
+        <h3>SIM Data Usage &amp; Cost Optimisation</h3>
+        <p>Per-device data usage from each carrier's usage API, written to JSON and Excel reports and published to S3. At the end of every billing cycle I use it to optimise each carrier's plans and pools and avoid costly overages, with a custom Claude skill run through Claude Code.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Carrier usage APIs</li><li>AWS S3</li><li>Claude Code</li><li>Claude skills</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">ChargePoint</p>
+        <h3>SMS Troubleshooting for Offline Stations</h3>
+        <p>When a charging station goes offline it can't be reached remotely, but its SIM still receives SMS. I designed and built the flow end to end: an SMS goes out through carrier APIs or the carrier portal, a Python module on the station authenticates it and runs the requested command, and the output comes back by SMS or webhook.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Cellular SMS</li><li>Carrier APIs</li><li>Webhooks</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">Accenture</p>
         <h3>Industrial IoT Monitoring &amp; Analytics</h3>
-        <p>Monitoring dashboards and data processing for industrial equipment, including telemetry analytics, event handling and threshold-based alerting.</p>
+        <p>Plant-level monitoring for industrial customers, from broker to dashboard:</p>
+        <ul class="project-points">
+          <li>Ignition Vision dashboards built to each customer's plant requirements</li>
+          <li>UDTs for all data arriving from the MQTT brokers, using Sparkplug B</li>
+          <li>Python Docker modules that standardise tag-server messages into the client's payload format</li>
+          <li>Event handling, threshold alerting and time-series analytics in Azure Data Explorer</li>
+        </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>Ignition SCADA</li><li>Azure Data Explorer</li><li>MQTT</li><li>OPC UA</li>
+          <li>Ignition Vision</li><li>Sparkplug B</li><li>MQTT</li><li>Python</li><li>Docker</li><li>Azure Data Explorer</li>
         </ul>
       </article>
 
       <article class="project-card">
-        <h3>Cloud IoT Data Engineering</h3>
-        <p>Ingestion and transformation pipelines for connected-device telemetry, with stream processing and monitoring across distributed systems.</p>
+        <p class="project-org">UST Global</p>
+        <h3>Cold Storage Monitoring Unit</h3>
+        <p>An edge gateway connected to temperature sensors, with a custom module that processes readings as they arrive, raises an event when temperature crosses a threshold, sends a periodic heartbeat, and keeps data in local storage while offline.</p>
         <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>PySpark</li><li>Kafka</li><li>Azure Event Hubs</li><li>AWS</li>
+          <li>Azure IoT Edge</li><li>Temperature sensors</li><li>Threshold alerting</li><li>Offline storage</li>
         </ul>
       </article>
+
+      <article class="project-card">
+        <p class="project-org">UST Global</p>
+        <h3>Kiosk Monitoring</h3>
+        <p>Monitored every peripheral on Windows kiosks (barcode scanners, printers, monitors and mice) along with two critical Windows services. The moment a service stopped or a device failed, the edge gateway raised an event that went to Azure IoT Hub and, through message routing, on to Azure Event Hubs and the platform.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Windows</li><li>Azure IoT Edge</li><li>Azure IoT Hub</li><li>Message routing</li><li>Azure Event Hubs</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <p class="project-org">UST Global</p>
+        <h3>Cloud-to-Store Database Sync</h3>
+        <p>A company with many stores kept its order details in central cloud tables, and every store had its own local database. I helped build an edge module that keeps each store's local database in sync with the cloud, using Azure IoT Hub module twins and device twins.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Azure IoT Edge</li><li>Device twins</li><li>Module twins</li><li>SQL</li><li>Snowflake</li>
+        </ul>
+      </article>
+
+      <article class="project-card project-wide">
+        <p class="project-org">UST Global</p>
+        <h3>Connected Worker Analytics</h3>
+        <p>A multi-tenant platform for workers on construction sites, where each worker device sent a heartbeat every minute. It recorded each worker's full lifecycle: badge-in and badge-out, zones, steps and activities. I built the data jobs behind it:</p>
+        <ul class="project-points">
+          <li>15-minute aggregation of all heartbeats, with statistics and heartbeat failures per worker</li>
+          <li>Shift handling for 12-hour shifts: when a shift crosses midnight, the job closes the day with an automatic badge-out and opens a new badge-in record for the next day</li>
+          <li>Daily aggregation of each worker's lifecycle across zones, steps and activities, plus on-demand reports</li>
+          <li>A gamification feature for workers</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies">
+          <li>Multi-tenant architecture</li><li>Aggregation jobs</li><li>Heartbeat telemetry</li><li>Reporting</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECOMMENDATIONS ================= -->
+<section class="section" id="recommendations" aria-labelledby="rec-title">
+  <div class="container">
+    <h2 id="rec-title">What colleagues say</h2>
+    <p class="section-subtitle">Recommendations from people I've worked with, quoted from LinkedIn.</p>
+
+    <div class="rec-grid">
+      <figure class="rec-card rec-lead">
+        <blockquote>
+          <p>I had the pleasure of working with him and can confidently recommend him as a highly reliable and motivated professional. He consistently demonstrates a strong sense of ownership and is always willing to step up for urgent or time-critical tasks, ensuring they are completed efficiently and on schedule.</p>
+          <p>He possesses solid technical expertise in Python, Data Science, and IoT, and has a strong ability to quickly learn and apply new concepts to practical problems. His analytical mindset and curiosity enable him to adapt well to evolving technologies and project requirements.</p>
+          <p>What truly distinguishes him is his collaborative attitude. He actively supports team members in troubleshooting issues and contributes positively to the overall team environment. His commitment to continuous learning, teamwork, and delivery makes him a valuable asset to any organization.</p>
+        </blockquote>
+        <figcaption class="rec-who">
+          <span class="rec-avatar" aria-hidden="true">AG</span>
+          <span>
+            <strong>Athira Gopinath</strong>
+            <span class="rec-title">IoT Lead | Edge-to-Cloud Architecture | Industrial IoT &amp; Digital Twin Solutions</span>
+            <span class="rec-rel"><span class="led" aria-hidden="true"></span>Managed Roshan directly · <time datetime="2026-03-08">March 2026</time></span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="rec-card">
+        <blockquote>
+          <p>Roshan is a skilled IoT Engineer with strong experience in Azure IoT solutions and IgnitionSCADA. He is reliable, technically sound, and a great team player. I enjoyed working with him and highly recommend him.</p>
+        </blockquote>
+        <figcaption class="rec-who">
+          <span class="rec-avatar" aria-hidden="true">AP</span>
+          <span>
+            <strong>Adarsh Padukone</strong>
+            <span class="rec-title">Azure Data Engineer | Microsoft Certified Azure Data Engineer | DevOps Engineer</span>
+            <span class="rec-rel"><span class="led" aria-hidden="true"></span>Worked with Roshan on the same team · <time datetime="2026-02-02">February 2026</time></span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="rec-card">
+        <blockquote>
+          <p>I had the pleasure of working with Roshan Thomas in IIoT operations support and cybersecurity compliance. He is highly reliable, detail-oriented, and proactive in resolving operational issues. His strong understanding of security practices and incident handling makes him a valuable asset to any team</p>
+        </blockquote>
+        <figcaption class="rec-who">
+          <span class="rec-avatar" aria-hidden="true">VK</span>
+          <span>
+            <strong>Vishnu Prasath krishnan</strong>
+            <span class="rec-title">Industrail 4.0 OT Product &amp; Platform Solution Expert</span>
+            <span class="rec-rel"><span class="led" aria-hidden="true"></span>Worked with Roshan at a different company · <time datetime="2026-04-10">April 2026</time></span>
+          </span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -292,107 +463,148 @@
 <section class="section alt" id="skills" aria-labelledby="skills-title">
   <div class="container">
     <h2 id="skills-title">The periodic table of my stack</h2>
-    <p class="section-subtitle">42 elements I build with, grouped like a periodic table. Pick a group to highlight it, or hover over an element for details.</p>
+    <p class="section-subtitle">69 elements I build with, grouped like a periodic table. Pick a group to highlight it, or hover over an element for details.</p>
 
     <ul class="pt-legend" aria-label="Filter by group">
-      <li><button type="button" class="pt-filter g-iot" data-group="iot" aria-pressed="false"><span class="swatch g-iot" aria-hidden="true"></span>IoT &amp; edge</button></li>
-      <li><button type="button" class="pt-filter g-stream" data-group="stream" aria-pressed="false"><span class="swatch g-stream" aria-hidden="true"></span>Streaming &amp; pipelines</button></li>
-      <li><button type="button" class="pt-filter g-cloud" data-group="cloud" aria-pressed="false"><span class="swatch g-cloud" aria-hidden="true"></span>Cloud</button></li>
-      <li><button type="button" class="pt-filter g-store" data-group="store" aria-pressed="false"><span class="swatch g-store" aria-hidden="true"></span>Data stores</button></li>
-      <li><button type="button" class="pt-filter g-lang" data-group="lang" aria-pressed="false"><span class="swatch g-lang" aria-hidden="true"></span>Languages</button></li>
-      <li><button type="button" class="pt-filter g-viz" data-group="viz" aria-pressed="false"><span class="swatch g-viz" aria-hidden="true"></span>Analytics &amp; monitoring</button></li>
-      <li><button type="button" class="pt-filter g-ai" data-group="ai" aria-pressed="false"><span class="swatch g-ai" aria-hidden="true"></span>AI &amp; tooling</button></li>
+      <li><button type="button" class="pt-filter g-proto" data-group="proto" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Protocols</button></li>
+      <li><button type="button" class="pt-filter g-iot" data-group="iot" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>IoT &amp; edge</button></li>
+      <li><button type="button" class="pt-filter g-stream" data-group="stream" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Streaming &amp; pipelines</button></li>
+      <li><button type="button" class="pt-filter g-cloud" data-group="cloud" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Cloud</button></li>
+      <li><button type="button" class="pt-filter g-store" data-group="store" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Data stores</button></li>
+      <li><button type="button" class="pt-filter g-lang" data-group="lang" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Languages</button></li>
+      <li><button type="button" class="pt-filter g-viz" data-group="viz" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Analytics &amp; monitoring</button></li>
+      <li><button type="button" class="pt-filter g-ai" data-group="ai" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>AI &amp; automation</button></li>
+      <li><button type="button" class="pt-filter g-devops" data-group="devops" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>DevOps &amp; tooling</button></li>
     </ul>
 
     <div class="periodic">
       <div class="pt-key" aria-live="polite">
-        <div class="pt-key-tile g-iot" id="ptKeyTile">
+        <div class="pt-key-tile g-proto" id="ptKeyTile">
           <span class="el-num" id="ptKeyNum">1</span>
           <span class="el-sym" id="ptKeySym">Mq</span>
           <span class="el-name" id="ptKeyName">MQTT</span>
         </div>
         <div class="pt-key-info">
-          <p class="pt-key-group" id="ptKeyGroup">IoT &amp; edge</p>
-          <p class="pt-key-used" id="ptKeyUsed">Used at UST Global</p>
+          <p class="pt-key-group" id="ptKeyGroup">Protocols</p>
+          <p class="pt-key-used" id="ptKeyUsed">Used at Accenture</p>
         </div>
       </div>
 
       <ol class="pt-grid" aria-label="Technology elements by group">
-        <li class="pt-col" style="--h:7">
-          <ul class="pt-tiles">
-          <li><button type="button" class="el g-iot" data-group="iot" data-name="MQTT" data-group-label="IoT &amp; edge" data-used="UST Global" aria-label="MQTT, IoT & edge"><span class="el-num">1</span><span class="el-sym">Mq</span><span class="el-name">MQTT</span></button></li>
-          <li><button type="button" class="el g-iot" data-group="iot" data-name="OPC UA" data-group-label="IoT &amp; edge" data-used="UST Global" aria-label="OPC UA, IoT & edge"><span class="el-num">2</span><span class="el-sym">Op</span><span class="el-name">OPC UA</span></button></li>
-          <li><button type="button" class="el g-iot" data-group="iot" data-name="Sparkplug B" data-group-label="IoT &amp; edge" data-used="UST Global" aria-label="Sparkplug B, IoT & edge"><span class="el-num">3</span><span class="el-sym">Sp</span><span class="el-name">Sparkplug B</span></button></li>
-          <li><button type="button" class="el g-iot" data-group="iot" data-name="Ignition SCADA" data-group-label="IoT &amp; edge" data-used="Accenture" aria-label="Ignition SCADA, IoT & edge"><span class="el-num">4</span><span class="el-sym">Ig</span><span class="el-name">Ignition SCADA</span></button></li>
-          <li><button type="button" class="el g-iot" data-group="iot" data-name="Azure IoT Hub" data-group-label="IoT &amp; edge" aria-label="Azure IoT Hub, IoT & edge"><span class="el-num">5</span><span class="el-sym">Ih</span><span class="el-name">Azure IoT Hub</span></button></li>
-          <li><button type="button" class="el g-iot" data-group="iot" data-name="AWS IoT Core" data-group-label="IoT &amp; edge" aria-label="AWS IoT Core, IoT & edge"><span class="el-num">6</span><span class="el-sym">Ic</span><span class="el-name">AWS IoT Core</span></button></li>
-          <li><button type="button" class="el g-iot" data-group="iot" data-name="IoT Telemetry" data-group-label="IoT &amp; edge" aria-label="IoT Telemetry, IoT & edge"><span class="el-num">7</span><span class="el-sym">Te</span><span class="el-name">IoT Telemetry</span></button></li>
+        <li class="pt-col" style="--c:2">
+          <ul class="pt-tiles odd">
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="MQTT" data-group-label="Protocols" data-used="Accenture" aria-label="MQTT, Protocols"><span class="el-num">1</span><span class="el-sym">Mq</span><span class="el-name">MQTT</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="Sparkplug B" data-group-label="Protocols" data-used="Accenture" aria-label="Sparkplug B, Protocols"><span class="el-num">2</span><span class="el-sym">Sp</span><span class="el-name">Sparkplug B</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="OPC UA" data-group-label="Protocols" data-used="Accenture" aria-label="OPC UA, Protocols"><span class="el-num">3</span><span class="el-sym">Op</span><span class="el-name">OPC UA</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="AMQP" data-group-label="Protocols" aria-label="AMQP, Protocols"><span class="el-num">4</span><span class="el-sym">Am</span><span class="el-name">AMQP</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="CoAP" data-group-label="Protocols" aria-label="CoAP, Protocols"><span class="el-num">5</span><span class="el-sym">Co</span><span class="el-name">CoAP</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="HTTP / HTTPS" data-group-label="Protocols" aria-label="HTTP / HTTPS, Protocols"><span class="el-num">6</span><span class="el-sym">Ht</span><span class="el-name">HTTP / HTTPS</span></button></li>
+            <li><button type="button" class="el g-proto" data-group="proto" data-name="TCP / IP" data-group-label="Protocols" aria-label="TCP / IP, Protocols"><span class="el-num">7</span><span class="el-sym">Tc</span><span class="el-name">TCP / IP</span></button></li>
           </ul>
         </li>
-        <li class="pt-col" style="--h:7">
+        <li class="pt-col" style="--c:2">
           <ul class="pt-tiles">
-          <li><button type="button" class="el g-stream" data-group="stream" data-name="Apache Kafka" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="Apache Kafka, Streaming & pipelines"><span class="el-num">8</span><span class="el-sym">Kf</span><span class="el-name">Apache Kafka</span></button></li>
-          <li><button type="button" class="el g-stream" data-group="stream" data-name="Azure Event Hubs" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="Azure Event Hubs, Streaming & pipelines"><span class="el-num">9</span><span class="el-sym">Eh</span><span class="el-name">Azure Event Hubs</span></button></li>
-          <li><button type="button" class="el g-stream" data-group="stream" data-name="Apache Spark" data-group-label="Streaming &amp; pipelines" aria-label="Apache Spark, Streaming & pipelines"><span class="el-num">10</span><span class="el-sym">Sk</span><span class="el-name">Apache Spark</span></button></li>
-          <li><button type="button" class="el g-stream" data-group="stream" data-name="PySpark" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="PySpark, Streaming & pipelines"><span class="el-num">11</span><span class="el-sym">Ps</span><span class="el-name">PySpark</span></button></li>
-          <li><button type="button" class="el g-stream" data-group="stream" data-name="Azure Data Factory" data-group-label="Streaming &amp; pipelines" aria-label="Azure Data Factory, Streaming & pipelines"><span class="el-num">12</span><span class="el-sym">Df</span><span class="el-name">Azure Data Factory</span></button></li>
-          <li><button type="button" class="el g-stream" data-group="stream" data-name="ETL / ELT" data-group-label="Streaming &amp; pipelines" aria-label="ETL / ELT, Streaming & pipelines"><span class="el-num">13</span><span class="el-sym">Et</span><span class="el-name">ETL / ELT</span></button></li>
-          <li><button type="button" class="el g-stream" data-group="stream" data-name="Data Modelling" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="Data Modelling, Streaming & pipelines"><span class="el-num">14</span><span class="el-sym">Dm</span><span class="el-name">Data Modelling</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="Ignition SCADA" data-group-label="IoT &amp; edge" data-used="Accenture" aria-label="Ignition SCADA, IoT & edge"><span class="el-num">8</span><span class="el-sym">Ig</span><span class="el-name">Ignition SCADA</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="Ignition Vision" data-group-label="IoT &amp; edge" data-used="Accenture" aria-label="Ignition Vision, IoT & edge"><span class="el-num">9</span><span class="el-sym">Iv</span><span class="el-name">Ignition Vision</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="Azure IoT Hub" data-group-label="IoT &amp; edge" data-used="UST Global" aria-label="Azure IoT Hub, IoT & edge"><span class="el-num">10</span><span class="el-sym">Ih</span><span class="el-name">Azure IoT Hub</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="Azure IoT Edge" data-group-label="IoT &amp; edge" data-used="UST Global" aria-label="Azure IoT Edge, IoT & edge"><span class="el-num">11</span><span class="el-sym">Ie</span><span class="el-name">Azure IoT Edge</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="Azure DPS" data-group-label="IoT &amp; edge" aria-label="Azure DPS, IoT & edge"><span class="el-num">12</span><span class="el-sym">Dp</span><span class="el-name">Azure DPS</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="AWS IoT Core" data-group-label="IoT &amp; edge" data-used="UST Global" aria-label="AWS IoT Core, IoT & edge"><span class="el-num">13</span><span class="el-sym">Ic</span><span class="el-name">AWS IoT Core</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="AWS IoT Greengrass" data-group-label="IoT &amp; edge" aria-label="AWS IoT Greengrass, IoT & edge"><span class="el-num">14</span><span class="el-sym">Gg</span><span class="el-name">AWS IoT Greengrass</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="The Things Network" data-group-label="IoT &amp; edge" aria-label="The Things Network, IoT & edge"><span class="el-num">15</span><span class="el-sym">Tn</span><span class="el-name">The Things Network</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="Raspberry Pi" data-group-label="IoT &amp; edge" aria-label="Raspberry Pi, IoT & edge"><span class="el-num">16</span><span class="el-sym">Rp</span><span class="el-name">Raspberry Pi</span></button></li>
+            <li><button type="button" class="el g-iot" data-group="iot" data-name="IoT Telemetry" data-group-label="IoT &amp; edge" aria-label="IoT Telemetry, IoT & edge"><span class="el-num">17</span><span class="el-sym">Te</span><span class="el-name">IoT Telemetry</span></button></li>
           </ul>
         </li>
-        <li class="pt-col" style="--h:6">
+        <li class="pt-col" style="--c:2">
           <ul class="pt-tiles">
-          <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Microsoft Azure" data-group-label="Cloud" aria-label="Microsoft Azure, Cloud"><span class="el-num">15</span><span class="el-sym">Az</span><span class="el-name">Microsoft Azure</span></button></li>
-          <li><button type="button" class="el g-cloud" data-group="cloud" data-name="AWS" data-group-label="Cloud" aria-label="AWS, Cloud"><span class="el-num">16</span><span class="el-sym">Aw</span><span class="el-name">AWS</span></button></li>
-          <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Google Cloud" data-group-label="Cloud" aria-label="Google Cloud, Cloud"><span class="el-num">17</span><span class="el-sym">Gc</span><span class="el-name">Google Cloud</span></button></li>
-          <li><button type="button" class="el g-cloud" data-group="cloud" data-name="AWS Lambda" data-group-label="Cloud" data-used="ChargePoint" aria-label="AWS Lambda, Cloud"><span class="el-num">18</span><span class="el-sym">La</span><span class="el-name">AWS Lambda</span></button></li>
-          <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Amazon S3" data-group-label="Cloud" aria-label="Amazon S3, Cloud"><span class="el-num">19</span><span class="el-sym">S3</span><span class="el-name">Amazon S3</span></button></li>
-          <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Azure Data Explorer" data-group-label="Cloud" data-used="Accenture" aria-label="Azure Data Explorer, Cloud"><span class="el-num">20</span><span class="el-sym">Ad</span><span class="el-name">Azure Data Explorer</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="Apache Kafka" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="Apache Kafka, Streaming & pipelines"><span class="el-num">18</span><span class="el-sym">Kf</span><span class="el-name">Apache Kafka</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="Azure Event Hubs" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="Azure Event Hubs, Streaming & pipelines"><span class="el-num">19</span><span class="el-sym">Eh</span><span class="el-name">Azure Event Hubs</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="AWS Kinesis" data-group-label="Streaming &amp; pipelines" aria-label="AWS Kinesis, Streaming & pipelines"><span class="el-num">20</span><span class="el-sym">Ki</span><span class="el-name">AWS Kinesis</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="Google Pub/Sub" data-group-label="Streaming &amp; pipelines" aria-label="Google Pub/Sub, Streaming & pipelines"><span class="el-num">21</span><span class="el-sym">Pu</span><span class="el-name">Google Pub/Sub</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="Apache Spark" data-group-label="Streaming &amp; pipelines" aria-label="Apache Spark, Streaming & pipelines"><span class="el-num">22</span><span class="el-sym">Sk</span><span class="el-name">Apache Spark</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="PySpark" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="PySpark, Streaming & pipelines"><span class="el-num">23</span><span class="el-sym">Ps</span><span class="el-name">PySpark</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="Stream Processing" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="Stream Processing, Streaming & pipelines"><span class="el-num">24</span><span class="el-sym">St</span><span class="el-name">Stream Processing</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="Azure Data Factory" data-group-label="Streaming &amp; pipelines" aria-label="Azure Data Factory, Streaming & pipelines"><span class="el-num">25</span><span class="el-sym">Df</span><span class="el-name">Azure Data Factory</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="ETL / ELT" data-group-label="Streaming &amp; pipelines" aria-label="ETL / ELT, Streaming & pipelines"><span class="el-num">26</span><span class="el-sym">Et</span><span class="el-name">ETL / ELT</span></button></li>
+            <li><button type="button" class="el g-stream" data-group="stream" data-name="Data Modelling" data-group-label="Streaming &amp; pipelines" data-used="UST Global" aria-label="Data Modelling, Streaming & pipelines"><span class="el-num">27</span><span class="el-sym">Dm</span><span class="el-name">Data Modelling</span></button></li>
           </ul>
         </li>
-        <li class="pt-col" style="--h:4">
-          <ul class="pt-tiles">
-          <li><button type="button" class="el g-store" data-group="store" data-name="Snowflake" data-group-label="Data stores" data-used="ChargePoint" aria-label="Snowflake, Data stores"><span class="el-num">21</span><span class="el-sym">Sf</span><span class="el-name">Snowflake</span></button></li>
-          <li><button type="button" class="el g-store" data-group="store" data-name="PostgreSQL" data-group-label="Data stores" data-used="ChargePoint" aria-label="PostgreSQL, Data stores"><span class="el-num">22</span><span class="el-sym">Pg</span><span class="el-name">PostgreSQL</span></button></li>
-          <li><button type="button" class="el g-store" data-group="store" data-name="MySQL" data-group-label="Data stores" data-used="UST Global" aria-label="MySQL, Data stores"><span class="el-num">23</span><span class="el-sym">My</span><span class="el-name">MySQL</span></button></li>
-          <li><button type="button" class="el g-store" data-group="store" data-name="MongoDB" data-group-label="Data stores" data-used="UST Global" aria-label="MongoDB, Data stores"><span class="el-num">24</span><span class="el-sym">Mg</span><span class="el-name">MongoDB</span></button></li>
+        <li class="pt-col" style="--c:2">
+          <ul class="pt-tiles odd">
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Microsoft Azure" data-group-label="Cloud" aria-label="Microsoft Azure, Cloud"><span class="el-num">28</span><span class="el-sym">Az</span><span class="el-name">Microsoft Azure</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="AWS" data-group-label="Cloud" aria-label="AWS, Cloud"><span class="el-num">29</span><span class="el-sym">Aw</span><span class="el-name">AWS</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Google Cloud" data-group-label="Cloud" aria-label="Google Cloud, Cloud"><span class="el-num">30</span><span class="el-sym">Gc</span><span class="el-name">Google Cloud</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="AWS Lambda" data-group-label="Cloud" data-used="ChargePoint" aria-label="AWS Lambda, Cloud"><span class="el-num">31</span><span class="el-sym">La</span><span class="el-name">AWS Lambda</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="AWS EC2" data-group-label="Cloud" data-used="ChargePoint" aria-label="AWS EC2, Cloud"><span class="el-num">32</span><span class="el-sym">Ec</span><span class="el-name">AWS EC2</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Amazon S3" data-group-label="Cloud" data-used="ChargePoint" aria-label="Amazon S3, Cloud"><span class="el-num">33</span><span class="el-sym">S3</span><span class="el-name">Amazon S3</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Azure Blob Storage" data-group-label="Cloud" aria-label="Azure Blob Storage, Cloud"><span class="el-num">34</span><span class="el-sym">Bl</span><span class="el-name">Azure Blob Storage</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="Azure Data Explorer" data-group-label="Cloud" data-used="Accenture" aria-label="Azure Data Explorer, Cloud"><span class="el-num">35</span><span class="el-sym">Ad</span><span class="el-name">Azure Data Explorer</span></button></li>
+            <li><button type="button" class="el g-cloud" data-group="cloud" data-name="KQL" data-group-label="Cloud" data-used="Accenture" aria-label="KQL, Cloud"><span class="el-num">36</span><span class="el-sym">Kq</span><span class="el-name">KQL</span></button></li>
           </ul>
         </li>
-        <li class="pt-col" style="--h:6">
+        <li class="pt-col" style="--c:1">
           <ul class="pt-tiles">
-          <li><button type="button" class="el g-lang" data-group="lang" data-name="Python" data-group-label="Languages" aria-label="Python, Languages"><span class="el-num">25</span><span class="el-sym">Py</span><span class="el-name">Python</span></button></li>
-          <li><button type="button" class="el g-lang" data-group="lang" data-name="SQL" data-group-label="Languages" aria-label="SQL, Languages"><span class="el-num">26</span><span class="el-sym">Sq</span><span class="el-name">SQL</span></button></li>
-          <li><button type="button" class="el g-lang" data-group="lang" data-name="Pandas" data-group-label="Languages" aria-label="Pandas, Languages"><span class="el-num">27</span><span class="el-sym">Pd</span><span class="el-name">Pandas</span></button></li>
-          <li><button type="button" class="el g-lang" data-group="lang" data-name="NumPy" data-group-label="Languages" aria-label="NumPy, Languages"><span class="el-num">28</span><span class="el-sym">Np</span><span class="el-name">NumPy</span></button></li>
-          <li><button type="button" class="el g-lang" data-group="lang" data-name="Shell Scripting" data-group-label="Languages" aria-label="Shell Scripting, Languages"><span class="el-num">29</span><span class="el-sym">Sh</span><span class="el-name">Shell Scripting</span></button></li>
-          <li><button type="button" class="el g-lang" data-group="lang" data-name="REST APIs" data-group-label="Languages" aria-label="REST APIs, Languages"><span class="el-num">30</span><span class="el-sym">Ra</span><span class="el-name">REST APIs</span></button></li>
+            <li><button type="button" class="el g-store" data-group="store" data-name="Snowflake" data-group-label="Data stores" data-used="ChargePoint" aria-label="Snowflake, Data stores"><span class="el-num">37</span><span class="el-sym">Sf</span><span class="el-name">Snowflake</span></button></li>
+            <li><button type="button" class="el g-store" data-group="store" data-name="BigQuery" data-group-label="Data stores" aria-label="BigQuery, Data stores"><span class="el-num">38</span><span class="el-sym">Bq</span><span class="el-name">BigQuery</span></button></li>
+            <li><button type="button" class="el g-store" data-group="store" data-name="PostgreSQL" data-group-label="Data stores" data-used="ChargePoint" aria-label="PostgreSQL, Data stores"><span class="el-num">39</span><span class="el-sym">Pg</span><span class="el-name">PostgreSQL</span></button></li>
+            <li><button type="button" class="el g-store" data-group="store" data-name="MySQL" data-group-label="Data stores" data-used="UST Global" aria-label="MySQL, Data stores"><span class="el-num">40</span><span class="el-sym">My</span><span class="el-name">MySQL</span></button></li>
+            <li><button type="button" class="el g-store" data-group="store" data-name="MongoDB" data-group-label="Data stores" data-used="UST Global" aria-label="MongoDB, Data stores"><span class="el-num">41</span><span class="el-sym">Mg</span><span class="el-name">MongoDB</span></button></li>
           </ul>
         </li>
-        <li class="pt-col" style="--h:4">
+        <li class="pt-col" style="--c:2">
           <ul class="pt-tiles">
-          <li><button type="button" class="el g-viz" data-group="viz" data-name="Tableau" data-group-label="Analytics &amp; monitoring" data-used="ChargePoint" aria-label="Tableau, Analytics & monitoring"><span class="el-num">31</span><span class="el-sym">Tb</span><span class="el-name">Tableau</span></button></li>
-          <li><button type="button" class="el g-viz" data-group="viz" data-name="Grafana" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="Grafana, Analytics & monitoring"><span class="el-num">32</span><span class="el-sym">Gf</span><span class="el-name">Grafana</span></button></li>
-          <li><button type="button" class="el g-viz" data-group="viz" data-name="Prometheus" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="Prometheus, Analytics & monitoring"><span class="el-num">33</span><span class="el-sym">Pr</span><span class="el-name">Prometheus</span></button></li>
-          <li><button type="button" class="el g-viz" data-group="viz" data-name="ELK Stack" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="ELK Stack, Analytics & monitoring"><span class="el-num">34</span><span class="el-sym">El</span><span class="el-name">ELK Stack</span></button></li>
+            <li><button type="button" class="el g-lang" data-group="lang" data-name="Python" data-group-label="Languages" aria-label="Python, Languages"><span class="el-num">42</span><span class="el-sym">Py</span><span class="el-name">Python</span></button></li>
+            <li><button type="button" class="el g-lang" data-group="lang" data-name="SQL" data-group-label="Languages" aria-label="SQL, Languages"><span class="el-num">43</span><span class="el-sym">Sq</span><span class="el-name">SQL</span></button></li>
+            <li><button type="button" class="el g-lang" data-group="lang" data-name="Pandas" data-group-label="Languages" aria-label="Pandas, Languages"><span class="el-num">44</span><span class="el-sym">Pd</span><span class="el-name">Pandas</span></button></li>
+            <li><button type="button" class="el g-lang" data-group="lang" data-name="NumPy" data-group-label="Languages" aria-label="NumPy, Languages"><span class="el-num">45</span><span class="el-sym">Np</span><span class="el-name">NumPy</span></button></li>
+            <li><button type="button" class="el g-lang" data-group="lang" data-name="Shell Scripting" data-group-label="Languages" aria-label="Shell Scripting, Languages"><span class="el-num">46</span><span class="el-sym">Sh</span><span class="el-name">Shell Scripting</span></button></li>
+            <li><button type="button" class="el g-lang" data-group="lang" data-name="REST APIs" data-group-label="Languages" aria-label="REST APIs, Languages"><span class="el-num">47</span><span class="el-sym">Ra</span><span class="el-name">REST APIs</span></button></li>
           </ul>
         </li>
-        <li class="pt-col" style="--h:8">
-          <ul class="pt-tiles">
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="Claude Code" data-group-label="AI &amp; tooling" data-used="ChargePoint" aria-label="Claude Code, AI & tooling"><span class="el-num">35</span><span class="el-sym">Cc</span><span class="el-name">Claude Code</span></button></li>
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="GitHub Copilot" data-group-label="AI &amp; tooling" data-used="ChargePoint" aria-label="GitHub Copilot, AI & tooling"><span class="el-num">36</span><span class="el-sym">Gh</span><span class="el-name">GitHub Copilot</span></button></li>
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="Microsoft Copilot" data-group-label="AI &amp; tooling" data-used="Accenture, ChargePoint" aria-label="Microsoft Copilot, AI & tooling"><span class="el-num">37</span><span class="el-sym">Mc</span><span class="el-name">Microsoft Copilot</span></button></li>
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="Unify Apps" data-group-label="AI &amp; tooling" data-used="ChargePoint" aria-label="Unify Apps, AI & tooling"><span class="el-num">38</span><span class="el-sym">Ua</span><span class="el-name">Unify Apps</span></button></li>
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="Docker" data-group-label="AI &amp; tooling" aria-label="Docker, AI & tooling"><span class="el-num">39</span><span class="el-sym">Dk</span><span class="el-name">Docker</span></button></li>
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="GitHub" data-group-label="AI &amp; tooling" aria-label="GitHub, AI & tooling"><span class="el-num">40</span><span class="el-sym">Gi</span><span class="el-name">GitHub</span></button></li>
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="Jira" data-group-label="AI &amp; tooling" aria-label="Jira, AI & tooling"><span class="el-num">41</span><span class="el-sym">Ji</span><span class="el-name">Jira</span></button></li>
-          <li><button type="button" class="el g-ai" data-group="ai" data-name="Agile / Scrum" data-group-label="AI &amp; tooling" aria-label="Agile / Scrum, AI & tooling"><span class="el-num">42</span><span class="el-sym">Ag</span><span class="el-name">Agile / Scrum</span></button></li>
+        <li class="pt-col" style="--c:2">
+          <ul class="pt-tiles odd">
+            <li><button type="button" class="el g-viz" data-group="viz" data-name="Tableau" data-group-label="Analytics &amp; monitoring" data-used="ChargePoint" aria-label="Tableau, Analytics & monitoring"><span class="el-num">48</span><span class="el-sym">Tb</span><span class="el-name">Tableau</span></button></li>
+            <li><button type="button" class="el g-viz" data-group="viz" data-name="Grafana" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="Grafana, Analytics & monitoring"><span class="el-num">49</span><span class="el-sym">Gf</span><span class="el-name">Grafana</span></button></li>
+            <li><button type="button" class="el g-viz" data-group="viz" data-name="Prometheus" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="Prometheus, Analytics & monitoring"><span class="el-num">50</span><span class="el-sym">Pr</span><span class="el-name">Prometheus</span></button></li>
+            <li><button type="button" class="el g-viz" data-group="viz" data-name="Elasticsearch" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="Elasticsearch, Analytics & monitoring"><span class="el-num">51</span><span class="el-sym">Es</span><span class="el-name">Elasticsearch</span></button></li>
+            <li><button type="button" class="el g-viz" data-group="viz" data-name="Logstash" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="Logstash, Analytics & monitoring"><span class="el-num">52</span><span class="el-sym">Ls</span><span class="el-name">Logstash</span></button></li>
+            <li><button type="button" class="el g-viz" data-group="viz" data-name="Kibana" data-group-label="Analytics &amp; monitoring" data-used="UST Global" aria-label="Kibana, Analytics & monitoring"><span class="el-num">53</span><span class="el-sym">Kb</span><span class="el-name">Kibana</span></button></li>
+            <li><button type="button" class="el g-viz" data-group="viz" data-name="Azure Monitor" data-group-label="Analytics &amp; monitoring" aria-label="Azure Monitor, Analytics & monitoring"><span class="el-num">54</span><span class="el-sym">Mo</span><span class="el-name">Azure Monitor</span></button></li>
           </ul>
         </li>
       </ol>
+
+      <div class="pt-detached" aria-label="More elements">
+      <div class="pt-row">
+        <p class="pt-row-label g-ai">AI &amp; automation</p>
+        <ul class="pt-row-tiles">
+          <li><button type="button" class="el g-ai" data-group="ai" data-name="Claude" data-group-label="AI &amp; automation" data-used="ChargePoint" aria-label="Claude, AI & automation"><span class="el-num">55</span><span class="el-sym">Cl</span><span class="el-name">Claude</span></button></li>
+          <li><button type="button" class="el g-ai" data-group="ai" data-name="Claude Code" data-group-label="AI &amp; automation" data-used="ChargePoint" aria-label="Claude Code, AI & automation"><span class="el-num">56</span><span class="el-sym">Cc</span><span class="el-name">Claude Code</span></button></li>
+          <li><button type="button" class="el g-ai" data-group="ai" data-name="GitHub Copilot" data-group-label="AI &amp; automation" data-used="ChargePoint" aria-label="GitHub Copilot, AI & automation"><span class="el-num">57</span><span class="el-sym">Gh</span><span class="el-name">GitHub Copilot</span></button></li>
+          <li><button type="button" class="el g-ai" data-group="ai" data-name="Microsoft Copilot" data-group-label="AI &amp; automation" data-used="Accenture, ChargePoint" aria-label="Microsoft Copilot, AI & automation"><span class="el-num">58</span><span class="el-sym">Mc</span><span class="el-name">Microsoft Copilot</span></button></li>
+          <li><button type="button" class="el g-ai" data-group="ai" data-name="Unify Apps" data-group-label="AI &amp; automation" data-used="ChargePoint" aria-label="Unify Apps, AI & automation"><span class="el-num">59</span><span class="el-sym">Ua</span><span class="el-name">Unify Apps</span></button></li>
+          <li><button type="button" class="el g-ai" data-group="ai" data-name="AI Workflow Automation" data-group-label="AI &amp; automation" data-used="ChargePoint" aria-label="AI Workflow Automation, AI & automation"><span class="el-num">60</span><span class="el-sym">Wf</span><span class="el-name">AI Workflow Automation</span></button></li>
+          <li><button type="button" class="el g-ai" data-group="ai" data-name="API Integrations" data-group-label="AI &amp; automation" aria-label="API Integrations, AI & automation"><span class="el-num">61</span><span class="el-sym">Ai</span><span class="el-name">API Integrations</span></button></li>
+        </ul>
+      </div>
+      <div class="pt-row">
+        <p class="pt-row-label g-devops">DevOps &amp; tooling</p>
+        <ul class="pt-row-tiles">
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="Linux" data-group-label="DevOps &amp; tooling" aria-label="Linux, DevOps & tooling"><span class="el-num">62</span><span class="el-sym">Lx</span><span class="el-name">Linux</span></button></li>
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="Docker" data-group-label="DevOps &amp; tooling" data-used="Accenture, ChargePoint" aria-label="Docker, DevOps & tooling"><span class="el-num">63</span><span class="el-sym">Dk</span><span class="el-name">Docker</span></button></li>
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="GitHub" data-group-label="DevOps &amp; tooling" aria-label="GitHub, DevOps & tooling"><span class="el-num">64</span><span class="el-sym">Gi</span><span class="el-name">GitHub</span></button></li>
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="GitHub Actions" data-group-label="DevOps &amp; tooling" aria-label="GitHub Actions, DevOps & tooling"><span class="el-num">65</span><span class="el-sym">Ga</span><span class="el-name">GitHub Actions</span></button></li>
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="CI/CD Pipelines" data-group-label="DevOps &amp; tooling" aria-label="CI/CD Pipelines, DevOps & tooling"><span class="el-num">66</span><span class="el-sym">Ci</span><span class="el-name">CI/CD Pipelines</span></button></li>
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="PyTest" data-group-label="DevOps &amp; tooling" aria-label="PyTest, DevOps & tooling"><span class="el-num">67</span><span class="el-sym">Pt</span><span class="el-name">PyTest</span></button></li>
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="Jira" data-group-label="DevOps &amp; tooling" aria-label="Jira, DevOps & tooling"><span class="el-num">68</span><span class="el-sym">Ji</span><span class="el-name">Jira</span></button></li>
+          <li><button type="button" class="el g-devops" data-group="devops" data-name="Agile / Scrum" data-group-label="DevOps &amp; tooling" aria-label="Agile / Scrum, DevOps & tooling"><span class="el-num">69</span><span class="el-sym">Ag</span><span class="el-name">Agile / Scrum</span></button></li>
+        </ul>
+      </div>
+      </div>
     </div>
   </div>
 </section>
-
 
 <!-- ================= CERTIFICATIONS & EDUCATION ================= -->
 <section class="section" id="credentials" aria-labelledby="cred-title">

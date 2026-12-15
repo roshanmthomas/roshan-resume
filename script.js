@@ -247,7 +247,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 /* ================= SCROLL REVEALS ================= */
 (function reveals() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const groups = [".experience-card", ".project-card", ".skill-card", ".competencies li", ".contact-card"];
+  const groups = [".experience-card", ".rec-card", ".project-card", ".skill-card", ".competencies li", ".contact-card"];
   const targets = [];
   groups.forEach((sel) => {
     document.querySelectorAll(sel).forEach((el, i) => {
