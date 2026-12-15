@@ -247,7 +247,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 /* ================= SCROLL REVEALS ================= */
 (function reveals() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const groups = [".experience-card", ".rec-card", ".project-card", ".skill-card", ".competencies li", ".contact-card"];
+  const groups = [".rec-card", ".project-card", ".skill-card", ".competencies li", ".contact-card"];
   const targets = [];
   groups.forEach((sel) => {
     document.querySelectorAll(sel).forEach((el, i) => {
@@ -386,4 +386,164 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
       rig.style.opacity = String(1 - t * 0.6);
     });
   }, { passive: true });
+})();
+
+/* ================= CAREER CURRENT ================= */
+(function careerFlow() {
+  const flow = document.querySelector(".career-flow");
+  if (!flow) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = [...flow.querySelectorAll(".experience-card")];
+  if (reduce) {
+    cards.forEach((c) => c.classList.add("powered"));
+    flow.classList.add("complete");
+    return;
+  }
+  const wire = flow.querySelector(".flow-wire");
+  flow.classList.add("live");
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const w = wire.getBoundingClientRect();
+    const probe = innerHeight * 0.62;
+    const p = Math.min(1, Math.max(0, (probe - w.top) / w.height));
+    flow.style.setProperty("--flow", p.toFixed(4));
+    const tip = w.top + p * w.height;
+    cards.forEach((c) => {
+      const node = c.getBoundingClientRect().top + 40;
+      c.classList.toggle("powered", tip >= node);
+    });
+    const done = p >= 0.999;
+    flow.classList.toggle("complete", done);
+    flow.style.setProperty("--done", done ? 1 : 0);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+})();
+
+/* ================= CARD SPOTLIGHT ================= */
+(function spotlight() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const cards = document.querySelectorAll(".skill-card, .project-card, .experience-card, .contact-card, .rec-card");
+  cards.forEach((card) => {
+    card.classList.add("fx");
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.removeProperty("--mx");
+      card.style.removeProperty("--my");
+    });
+  });
+})();
+
+/* ================= IOT CURSOR ================= */
+(function iotCursor() {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!fine || reduce) return;
+
+  const dot = document.createElement("div");
+  const ring = document.createElement("div");
+  const trace = document.createElement("canvas");
+  dot.className = "cur-dot away";
+  ring.className = "cur-ring away";
+  trace.className = "cur-trace";
+  [trace, ring, dot].forEach((el) => { el.setAttribute("aria-hidden", "true"); document.body.appendChild(el); });
+  document.documentElement.classList.add("has-iot-cursor");
+
+  const ctx = trace.getContext("2d");
+  let dpr = 1;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    trace.width = innerWidth * dpr;
+    trace.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  size();
+  addEventListener("resize", size);
+
+  const interactive = "a, button, [role='button'], label, summary, .el";
+  let x = -100, y = -100, rx = x, ry = y, raf = 0, idle = 0;
+  const pts = [];
+  let color = getComputedStyle(document.documentElement).getPropertyValue("--iot").trim() || "#22d3ee";
+  new MutationObserver(() => {
+    color = getComputedStyle(document.documentElement).getPropertyValue("--iot").trim() || color;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  const frame = () => {
+    rx += (x - rx) * 0.2;
+    ry += (y - ry) * 0.2;
+    dot.style.translate = `${x}px ${y}px`;
+    ring.style.translate = `${rx}px ${ry}px`;
+
+    const now = performance.now();
+    while (pts.length && now - pts[0].t > 450) pts.shift();
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.2;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const life = 1 - (now - b.t) / 450;
+      ctx.globalAlpha = life * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+      if (b.node) {
+        ctx.globalAlpha = life * 0.8;
+        ctx.fillRect(b.x - 1.5, b.y - 1.5, 3, 3);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    const settled = Math.abs(x - rx) < 0.3 && Math.abs(y - ry) < 0.3 && !pts.length;
+    if (settled && ++idle > 10) { raf = 0; return; }
+    if (!settled) idle = 0;
+    raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  let last = null, count = 0;
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX;
+    y = e.clientY;
+    dot.classList.remove("away");
+    ring.classList.remove("away");
+    // signal trace: snap to 45-degree runs, like a PCB track
+    if (!last || Math.hypot(x - last.x, y - last.y) > 14) {
+      let px = x, py = y;
+      if (last) {
+        const dx = x - last.x, dy = y - last.y;
+        if (Math.abs(dx) > Math.abs(dy) * 2) py = last.y;
+        else if (Math.abs(dy) > Math.abs(dx) * 2) px = last.x;
+      }
+      last = { x: px, y: py, t: performance.now(), node: ++count % 4 === 0 };
+      pts.push(last);
+    }
+    ring.classList.toggle("lock", !!e.target.closest?.(interactive));
+    wake();
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    dot.classList.add("away");
+    ring.classList.add("away");
+  });
+
+  addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const ping = document.createElement("span");
+    ping.className = "cur-ping";
+    ping.setAttribute("aria-hidden", "true");
+    ping.style.left = `${e.clientX}px`;
+    ping.style.top = `${e.clientY}px`;
+    document.body.appendChild(ping);
+    ping.addEventListener("animationend", () => ping.remove());
+  });
 })();
